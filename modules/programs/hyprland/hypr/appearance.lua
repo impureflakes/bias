@@ -36,8 +36,8 @@ hl.config({
   decoration = {
     rounding = 12,
     rounding_power = 3,
-    active_opacity = 1.0,
-    inactive_opacity = 1.0,
+    active_opacity = 0.88,
+    inactive_opacity = 0.88,
 
     motion_blur = {
       enabled = true,
