@@ -57,13 +57,13 @@ in
               background_opacity = 1.0;
               shadow = false;
 
-              margin_edge = 0;
-              margin_ends = 0;
-              radius = 12;
-              radius_top_left = 12;
-              radius_top_right = 12;
-              radius_bottom_left = 12;
-              radius_bottom_right = 12;
+              margin_edge = 8;
+              margin_ends = 8;
+              radius = 15;
+              radius_top_left = 15;
+              radius_top_right = 15;
+              radius_bottom_left = 15;
+              radius_bottom_right = 15;
               concave_edge_corners = false;
               border_width = 0;
               padding = 0;
@@ -100,6 +100,9 @@ in
                   thickness = builtins.floor (30 * bar4kScale);
                   scale = bar4kScale;
                   widget_spacing = builtins.floor (8 * bar4kScale);
+                  radius = builtins.floor (15 * bar4kScale);
+                  margin_edge = builtins.floor (8 * bar4kScale);
+                  margin_ends = builtins.floor (8 * bar4kScale);
                 };
               };
             };
@@ -162,17 +165,12 @@ in
           widget = {
             meow-ws = {
               type = "workspaces";
-              style = "regular";
+              style = "minimal";
               show_labels = true;
               label_source = "id";
               focused_color = "primary";
               occupied_color = "secondary";
-              empty_color = "surface";
-              capsule_radius = 8;
-              pill_scale = 1.875;
-              active_pill_size = 1.0;
-              inactive_pill_size = 1.0;
-              font_scale = 1.2727;
+              empty_color = "on_surface_variant";
             };
             meow-window = {
               type = "active_window";
