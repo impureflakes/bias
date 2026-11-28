@@ -9,20 +9,11 @@
 
 hl.config({
   general = {
-    gaps_in = 10,
-    gaps_out = 50,
+    gaps_in = 5,
+    gaps_out = 5,
     col = {
-      active_border = {
-        colors = {
-          "rgba(9bd7f3ff)",
-          "rgba(f7a8c4ff)",
-          "rgba(ffffffff)",
-          "rgba(f7a8c4ff)",
-          "rgba(9bd7f3ff)",
-        },
-        angle = 45,
-      },
-      inactive_border = "rgba(1a1a1aaa)",
+      active_border = "rgba(7e65caee)",
+      inactive_border = "rgba(505050ee)",
     },
     border_size = 3,
     allow_tearing = false,
@@ -34,7 +25,7 @@ hl.config({
   },
 
   decoration = {
-    rounding = 15,
+    rounding = 0,
     rounding_power = 3,
     active_opacity = 1.0,
     inactive_opacity = 1.0,
@@ -55,7 +46,7 @@ hl.config({
     },
 
     blur = {
-      enabled = true,
+      enabled = false,
       xray = false,
       special = false,
       new_optimizations = true,
