@@ -51,22 +51,22 @@ in
             ];
             meow = {
               position = "top";
-              thickness = 30;
+              thickness = 32;
               layer = "top";
               reserve_space = true;
               background_opacity = 1.0;
               shadow = false;
 
-              margin_edge = 8;
-              margin_ends = 8;
-              radius = 15;
-              radius_top_left = 15;
-              radius_top_right = 15;
-              radius_bottom_left = 15;
-              radius_bottom_right = 15;
+              margin_edge = 10;
+              margin_ends = 24;
+              radius = 16;
+              radius_top_left = 16;
+              radius_top_right = 16;
+              radius_bottom_left = 16;
+              radius_bottom_right = 16;
               concave_edge_corners = false;
               border_width = 0;
-              padding = 0;
+              padding = 14;
               widget_spacing = 8;
               scale = 1.0;
               font_scale = 1.4286;
@@ -97,12 +97,13 @@ in
               monitor = {
                 dp1 = {
                   match = "DP-1";
-                  thickness = builtins.floor (30 * bar4kScale);
+                  thickness = builtins.floor (32 * bar4kScale);
                   scale = bar4kScale;
                   widget_spacing = builtins.floor (8 * bar4kScale);
-                  radius = builtins.floor (15 * bar4kScale);
-                  margin_edge = builtins.floor (8 * bar4kScale);
-                  margin_ends = builtins.floor (8 * bar4kScale);
+                  radius = builtins.floor (16 * bar4kScale);
+                  margin_edge = builtins.floor (10 * bar4kScale);
+                  margin_ends = builtins.floor (24 * bar4kScale);
+                  padding = builtins.floor (14 * bar4kScale);
                 };
               };
             };
