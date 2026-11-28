@@ -59,11 +59,11 @@ in
 
               margin_edge = 0;
               margin_ends = 0;
-              radius = 0;
-              radius_top_left = 0;
-              radius_top_right = 0;
-              radius_bottom_left = 0;
-              radius_bottom_right = 0;
+              radius = 12;
+              radius_top_left = 12;
+              radius_top_right = 12;
+              radius_bottom_left = 12;
+              radius_bottom_right = 12;
               concave_edge_corners = false;
               border_width = 0;
               padding = 0;
@@ -168,7 +168,7 @@ in
               focused_color = "primary";
               occupied_color = "secondary";
               empty_color = "surface";
-              capsule_radius = 0;
+              capsule_radius = 8;
               pill_scale = 1.875;
               active_pill_size = 1.0;
               inactive_pill_size = 1.0;
