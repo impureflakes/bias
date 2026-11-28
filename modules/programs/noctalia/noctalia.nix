@@ -54,8 +54,8 @@ in
               thickness = 32;
               layer = "top";
               reserve_space = true;
-              background_opacity = 1.0;
-              shadow = false;
+              background_opacity = 0.82;
+              shadow = true;
 
               margin_edge = 10;
               margin_ends = 24;
@@ -65,7 +65,8 @@ in
               radius_bottom_left = 16;
               radius_bottom_right = 16;
               concave_edge_corners = false;
-              border_width = 0;
+              border = "#FFFFFF1F";
+              border_width = 1;
               padding = 14;
               widget_spacing = 8;
               scale = 1.0;
@@ -74,7 +75,7 @@ in
               font_family = config.theme.font.uiFont;
               hover_highlight = false;
               capsule = false;
-              compositor_blur = false;
+              compositor_blur = true;
               color = "primary";
 
               start = [
@@ -121,14 +122,14 @@ in
           };
 
           notification = {
-            background_opacity = 1.00;
+            background_opacity = 0.90;
             offset_x = 10.0;
             offset_y = 10.0;
             scale = 0.75;
           };
 
           osd = {
-            background_opacity = 1.00;
+            background_opacity = 0.90;
             scale = 0.75;
           };
 
