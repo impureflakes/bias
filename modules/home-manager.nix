@@ -40,6 +40,7 @@
           proton-vpn
           blockbench
           osu-lazer-bin
+          ayugram-desktop
         ];
       };
     };
