@@ -54,7 +54,7 @@ in
               thickness = 32;
               layer = "top";
               reserve_space = true;
-              background_opacity = 0.82;
+              background_opacity = 0.88;
               shadow = true;
 
               margin_edge = 10;
@@ -65,7 +65,7 @@ in
               radius_bottom_left = 16;
               radius_bottom_right = 16;
               concave_edge_corners = false;
-              border = "#FFFFFF1F";
+              border = "#FFFFFF33";
               border_width = 1;
               padding = 14;
               widget_spacing = 8;
