@@ -75,7 +75,7 @@ in
               hover_highlight = false;
               capsule = false;
               compositor_blur = false;
-              color = "on_surface_variant";
+              color = "primary";
 
               start = [
                 "meow-ws"
@@ -166,7 +166,7 @@ in
               show_labels = true;
               label_source = "id";
               focused_color = "primary";
-              occupied_color = "surface_variant";
+              occupied_color = "secondary";
               empty_color = "surface";
               capsule_radius = 0;
               pill_scale = 1.875;
@@ -179,14 +179,14 @@ in
               display = "text_only";
               max_length = 600;
               title_scroll = "none";
-              color = "#cccccc";
+              color = "secondary";
             };
             meow-clock = {
               type = "clock";
               format = "{:%Y-%m-%d} {:%H:%M:%S}";
               tooltip_format = "{:%A, %d %B %Y}";
               font_weight = 700;
-              color = "#6e56af";
+              color = "primary";
             };
             cpu = {
               type = "sysmon";
@@ -196,7 +196,7 @@ in
               visualization = "none";
               show_value = true;
               label_show_units = true;
-              color = "#6e56af";
+              color = "primary";
             };
             mem = {
               type = "sysmon";
@@ -206,7 +206,7 @@ in
               visualization = "none";
               show_value = true;
               label_show_units = true;
-              color = "#6e56af";
+              color = "secondary";
             };
             net = {
               type = "sysmon";
@@ -216,22 +216,22 @@ in
               visualization = "none";
               show_value = true;
               label_show_units = true;
-              color = "#6e56af";
+              color = "primary";
             };
             vol = {
               type = "text";
               text = "VOL";
-              color = "#6e56af";
+              color = "primary";
             };
             volume = {
               show_glyph = false;
-              color = "#6e56af";
+              color = "secondary";
             };
             keyboard_layout = {
               show_glyph = false;
               show_label = true;
               display = "short";
-              color = "#6e56af";
+              color = "secondary";
             };
             meow-vis = {
               type = "audio_visualizer";
