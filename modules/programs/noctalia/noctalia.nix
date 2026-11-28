@@ -90,6 +90,14 @@
                 "meow-vis"
                 "meow-media"
               ];
+              monitor = {
+                dp1 = {
+                  match = "DP-1";
+                  thickness = 60;
+                  scale = 2.0;
+                  widget_spacing = 16;
+                };
+              };
             };
           };
 
