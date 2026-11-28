@@ -71,7 +71,7 @@ in
               scale = 1.0;
               font_scale = 1.4286;
               font_weight = 700;
-              font_family = "GoMono Nerd Font";
+              font_family = config.theme.font.uiFont;
               hover_highlight = false;
               capsule = false;
               compositor_blur = false;
