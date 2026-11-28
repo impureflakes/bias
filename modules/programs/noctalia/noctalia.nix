@@ -1,6 +1,6 @@
 { self, inputs, ... }:
 let
-  bar4kScale = 1.5;
+  bar4kScale = 1.125;
 in
 {
   flake.homeModules.noctaliav5 =
