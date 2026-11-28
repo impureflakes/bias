@@ -54,7 +54,7 @@ in
               thickness = 32;
               layer = "top";
               reserve_space = true;
-              background_opacity = 0.88;
+              background_opacity = 0.85;
               shadow = true;
 
               margin_edge = 10;
