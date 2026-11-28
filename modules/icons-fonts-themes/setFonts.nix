@@ -8,7 +8,7 @@
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "San Francisco Text";
+          default = "Roboto";
         };
       };
     };
@@ -22,7 +22,7 @@
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "San Francisco Text";
+          default = "Roboto";
         };
       };
     };
