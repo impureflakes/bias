@@ -65,6 +65,7 @@
 
       fonts.packages = with pkgs; [
         plemoljp-nf
+        nerd-fonts.go-mono
         nerd-fonts.jetbrains-mono
         maple-mono.NF-CN-unhinted
         noto-fonts

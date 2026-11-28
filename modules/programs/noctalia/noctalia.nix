@@ -47,35 +47,48 @@
             ];
             meow = {
               position = "top";
-              thickness = 36;
+              thickness = 30;
               layer = "top";
               reserve_space = true;
               background_opacity = 1.0;
-              shadow = true;
+              shadow = false;
 
               margin_edge = 0;
               margin_ends = 0;
               radius = 0;
-              padding = 18;
-              widget_spacing = 16;
-              scale = 1.3;
-              font_weight = 600;
-              font_family = config.theme.font.uiFont;
-              hover_highlight = true;
+              radius_top_left = 0;
+              radius_top_right = 0;
+              radius_bottom_left = 0;
+              radius_bottom_right = 0;
+              concave_edge_corners = false;
+              border_width = 0;
+              padding = 0;
+              widget_spacing = 8;
+              scale = 1.0;
+              font_scale = 1.4286;
+              font_weight = 700;
+              font_family = "GoMono Nerd Font";
+              hover_highlight = false;
               capsule = false;
+              compositor_blur = false;
               color = "on_surface_variant";
 
               start = [
                 "meow-ws"
-                # "meow-window"
+                "meow-window"
               ];
               center = [ "meow-clock" ];
               end = [
+                "cpu"
+                "mem"
+                "net"
+                "vol"
+                "volume"
+                "tray"
+                "notifications"
+                "keyboard_layout"
                 "meow-vis"
                 "meow-media"
-                "tray"
-                "volume"
-                "notifications"
               ];
             };
           };
@@ -137,27 +150,76 @@
           widget = {
             meow-ws = {
               type = "workspaces";
-              style = "minimal";
+              style = "regular";
               show_labels = true;
               label_source = "id";
               focused_color = "primary";
-              occupied_color = "on_surface_variant";
-              empty_color = "outline";
+              occupied_color = "surface_variant";
+              empty_color = "surface";
+              capsule_radius = 0;
+              pill_scale = 1.875;
+              active_pill_size = 1.0;
+              inactive_pill_size = 1.0;
+              font_scale = 1.2727;
             };
             meow-window = {
               type = "active_window";
-              display = "icon_and_text";
-              icon_size = 16;
-              max_length = 280;
-              title_scroll = "on_hover";
-              color = "on_surface";
+              display = "text_only";
+              max_length = 600;
+              title_scroll = "none";
+              color = "#cccccc";
             };
             meow-clock = {
               type = "clock";
-              format = "{:%H:%M}";
+              format = "{:%Y-%m-%d} {:%H:%M:%S}";
               tooltip_format = "{:%A, %d %B %Y}";
-              font_weight = 600;
-              color = "primary";
+              font_weight = 700;
+              color = "#6e56af";
+            };
+            cpu = {
+              type = "sysmon";
+              stat = "cpu_usage";
+              custom_label = "CPU";
+              show_glyph = false;
+              visualization = "none";
+              show_value = true;
+              label_show_units = true;
+              color = "#6e56af";
+            };
+            mem = {
+              type = "sysmon";
+              stat = "ram_pct";
+              custom_label = "MEM";
+              show_glyph = false;
+              visualization = "none";
+              show_value = true;
+              label_show_units = true;
+              color = "#6e56af";
+            };
+            net = {
+              type = "sysmon";
+              stat = "net_rx";
+              custom_label = "NET";
+              show_glyph = false;
+              visualization = "none";
+              show_value = true;
+              label_show_units = true;
+              color = "#6e56af";
+            };
+            vol = {
+              type = "text";
+              text = "VOL";
+              color = "#6e56af";
+            };
+            volume = {
+              show_glyph = false;
+              color = "#6e56af";
+            };
+            keyboard_layout = {
+              show_glyph = false;
+              show_label = true;
+              display = "short";
+              color = "#6e56af";
             };
             meow-vis = {
               type = "audio_visualizer";
