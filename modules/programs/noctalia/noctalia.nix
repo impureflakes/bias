@@ -1,4 +1,8 @@
-{ self, inputs, ... }: {
+{ self, inputs, ... }:
+let
+  bar4kScale = 1.5;
+in
+{
   flake.homeModules.noctaliav5 =
     {
       pkgs,
@@ -93,9 +97,9 @@
               monitor = {
                 dp1 = {
                   match = "DP-1";
-                  thickness = 60;
-                  scale = 2.0;
-                  widget_spacing = 16;
+                  thickness = builtins.floor (30 * bar4kScale);
+                  scale = bar4kScale;
+                  widget_spacing = builtins.floor (8 * bar4kScale);
                 };
               };
             };
