@@ -14,7 +14,7 @@
           minimizeToTray = true;
           arRPC = true;
           splashColor = "#a8c0ee";
-          splashBackground = "#0d1220";
+          splashBackground = "#121316";
           audio = {
             ignoreVirtual = true;
             granularSelect = false;

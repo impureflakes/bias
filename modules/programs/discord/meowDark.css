@@ -7,12 +7,12 @@
 
 :root, .theme-dark {
   /* backgrounds */
-  --background-primary: #0d1220;
-  --background-secondary: #151c2e;
-  --background-secondary-alt: #151c2e;
-  --background-tertiary: #0d1220;
-  --background-floating: #151c2e;
-  --background-mod-strong: #2c365250;
+  --background-primary: #121316;
+  --background-secondary: #1a1c21;
+  --background-secondary-alt: #1a1c21;
+  --background-tertiary: #121316;
+  --background-floating: #1a1c21;
+  --background-mod-strong: #34383f50;
 
   /* Status indicators */
   --online: #7fbf9b;
@@ -55,26 +55,26 @@
   --button-primary-background: #a8c0ee;
   --button-primary-background-hover: #7fbf9b;
   --button-primary-background-active: #a8c0ee;
-  --button-primary-foreground: #0d1220;
+  --button-primary-foreground: #121316;
 
 }
   /* overrides */
   button[class*="primary_"] {
     background-color: #a8c0ee !important;
-    color: #0d1220 !important;
+    color: #121316 !important;
   }
 
   button[class*="primary_"] * {
-    color: #0d1220 !important;
+    color: #121316 !important;
   }
 
   div[class*="addFriend"] {
     background-color: #a8c0ee !important;
-    color: #0d1220 !important;
+    color: #121316 !important;
   }
 
   div[class*="addFriend"] * {
-    color: #0d1220 !important;
+    color: #121316 !important;
   }
 
 [fill="#84858d" i], [fill="#80848e" i],

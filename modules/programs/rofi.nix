@@ -39,9 +39,9 @@
 
           theme = {
             "*" = {
-              bg0 = mkLiteral "#0d1220";
-              bg1 = mkLiteral "#0d1220";
-              bg2 = mkLiteral "#151c2e";
+              bg0 = mkLiteral "#121316";
+              bg1 = mkLiteral "#121316";
+              bg2 = mkLiteral "#1a1c21";
               fg0 = mkLiteral "#e8ecf4";
               fg1 = mkLiteral "#a6b1c6";
               blue = mkLiteral "#7fbf9b";

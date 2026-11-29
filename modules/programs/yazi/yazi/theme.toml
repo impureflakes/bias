@@ -14,9 +14,9 @@ marker_marked = { fg = "#e2556e", bg = "#e2556e" }
 marker_selected = { fg = "#7fbf9b", bg = "#7fbf9b" }
 
 # Count
-count_copied = { fg = "#0d1220", bg = "#a8c0ee" }
-count_cut = { fg = "#0d1220", bg = "#a8c0ee" }
-count_selected = { fg = "#0d1220", bg = "#7fbf9b" }
+count_copied = { fg = "#121316", bg = "#a8c0ee" }
+count_cut = { fg = "#121316", bg = "#a8c0ee" }
+count_selected = { fg = "#121316", bg = "#7fbf9b" }
 
 # Border
 border_style = { fg = "#a8c0ee" }
@@ -33,8 +33,8 @@ sep_right = { open = "", close = "" }
 
 # Progress
 progress_label = { bold = true }
-progress_normal = { fg = "#a8c0ee", bg = "#0d1220" }
-progress_error = { fg = "#e2556e", bg = "#0d1220" }
+progress_normal = { fg = "#a8c0ee", bg = "#121316" }
+progress_error = { fg = "#e2556e", bg = "#121316" }
 
 # Permissions
 perm_type = { fg = "#a8c0ee" }
@@ -50,14 +50,14 @@ perm_sep = { fg = "#e2556e" }
 
 [mode]
 
-normal_main = { bg = "#a8c0ee", fg = "#0d1220", bold = true }
-normal_alt = { bg = "#151c2e", fg = "#a6b1c6" }
+normal_main = { bg = "#a8c0ee", fg = "#121316", bold = true }
+normal_alt = { bg = "#1a1c21", fg = "#a6b1c6" }
 
-select_main = { bg = "#a8c0ee", fg = "#0d1220", bold = true }
-select_alt = { bg = "#151c2e", fg = "#a6b1c6" }
+select_main = { bg = "#a8c0ee", fg = "#121316", bold = true }
+select_alt = { bg = "#1a1c21", fg = "#a6b1c6" }
 
-unset_main = { bg = "#7fbf9b", fg = "#0d1220", bold = true }
-unset_alt = { bg = "#151c2e", fg = "#a6b1c6" }
+unset_main = { bg = "#7fbf9b", fg = "#121316", bold = true }
+unset_alt = { bg = "#1a1c21", fg = "#a6b1c6" }
 
 # : ]]]
 
@@ -76,8 +76,8 @@ selected = { reversed = true }
 # : Tabs [[[
 
 [tabs]
-active = { fg = "#0d1220", bold = true, bg = "#a8c0ee" }
-inactive = { fg = "#a8c0ee", bg = "#0d1220" }
+active = { fg = "#121316", bold = true, bg = "#a8c0ee" }
+inactive = { fg = "#a8c0ee", bg = "#121316" }
 sep_inner = { open = "", close = "" }
 
 # : ]]]
@@ -86,7 +86,7 @@ sep_inner = { open = "", close = "" }
 # : Completion [[[
 
 [cmp]
-border = { fg = "#a8c0ee", bg = "#151c2e" }
+border = { fg = "#a8c0ee", bg = "#1a1c21" }
 
 # : ]]]
 
@@ -105,7 +105,7 @@ hovered = { fg = "#a8c0ee", underline = true }
 
 [which]
 cols = 3
-mask = { bg = "#0d1220" }
+mask = { bg = "#121316" }
 cand = { fg = "#a8c0ee" }
 rest = { fg = "#a6b1c6" }
 desc = { fg = "#e8ecf4" }
@@ -120,7 +120,7 @@ separator_style = { fg = "#e8ecf4" }
 border = { fg = "#a8c0ee" }
 title = { fg = "#a8c0ee" }
 tbl_col = { fg = "#e8ecf4" }
-tbl_cell = { fg = "#e8ecf4", bg = "#0d1220" }
+tbl_cell = { fg = "#e8ecf4", bg = "#121316" }
 
 # : ]]]
 
@@ -131,7 +131,7 @@ tbl_cell = { fg = "#e8ecf4", bg = "#0d1220" }
 on = { fg = "#e8ecf4" }
 run = { fg = "#e8ecf4" }
 hovered = { reversed = true, bold = true }
-footer = { fg = "#0d1220", bg = "#a8c0ee" }
+footer = { fg = "#121316", bg = "#a8c0ee" }
 
 # : ]]]
 

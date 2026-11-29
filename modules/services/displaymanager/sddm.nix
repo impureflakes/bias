@@ -18,11 +18,11 @@
           FontSize="20"
           FormPosition="center"
           Blur="0.03"
-          FormBackgroundColor="#0d1220"
-          LoginFieldBackgroundColor="#0d1220"
+          FormBackgroundColor="#121316"
+          LoginFieldBackgroundColor="#121316"
           LoginFieldTextColor="#e8ecf4"
           LoginButtonBackgroundColor="#a8c0ee"
-          PasswordFieldBackgroundColor="#0d1220"
+          PasswordFieldBackgroundColor="#121316"
           PasswordFieldTextColor="#e8ecf4"
           PlaceholderTextColor="#e8ecf4"
           DateTextColor="#e8ecf4"
@@ -32,7 +32,7 @@
           HoverLoginButtonBackgroundColor="#7fbf9b"
           SystemButtonsIconsColor="#e8ecf4"
           HoverSystemButtonsIconsColor="#7fbf9b"
-          EnvironmentButtonTextColor="#0d1220"
+          EnvironmentButtonTextColor="#121316"
           EOF
         '';
       });

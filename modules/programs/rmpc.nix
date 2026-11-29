@@ -164,7 +164,7 @@
           preview_label_style: (fg: "#a8c0ee"),
           preview_metadata_group_style: (fg: "#a8c0ee", modifiers: "Bold"),
           highlighted_item_style: (fg: "#a8c0ee", modifiers: "Bold"),
-          current_item_style: (fg: "#0d1220", bg: "#a8c0ee", modifiers: "Bold"),
+          current_item_style: (fg: "#121316", bg: "#a8c0ee", modifiers: "Bold"),
           borders_style: (fg: "#e8ecf4"),
           highlight_border_style: (fg: "#a8c0ee"),
           symbols: (
@@ -178,11 +178,11 @@
               playlist_style: None,
           ),
           level_styles: (
-              info: (fg: "#7fbf9b", bg: "#0d1220"),
-              warn: (fg: "#a8c0ee", bg: "#0d1220"),
-              error: (fg: "#e2556e", bg: "#0d1220"),
-              debug: (fg: "#7fbf9b", bg: "#0d1220"),
-              trace: (fg: "#e8ecf4", bg: "#0d1220"),
+              info: (fg: "#7fbf9b", bg: "#121316"),
+              warn: (fg: "#a8c0ee", bg: "#121316"),
+              error: (fg: "#e2556e", bg: "#121316"),
+              debug: (fg: "#7fbf9b", bg: "#121316"),
+              trace: (fg: "#e8ecf4", bg: "#121316"),
           ),
           progress_bar: (
               symbols: ["█", "█", "█", " ", "█"],
@@ -198,7 +198,7 @@
               thumb_style: (fg: "#e8ecf4"),
           ),
           tab_bar: (
-              active_style: (fg: "#0d1220", bg: "#a8c0ee", modifiers: "Bold"),
+              active_style: (fg: "#121316", bg: "#a8c0ee", modifiers: "Bold"),
               inactive_style: (fg: "#e8ecf4"),
           ),
           lyrics: (
@@ -411,8 +411,8 @@
               "input_mode": Pane(Property(
                   content: [
                       (kind: Transform(Replace(content: (kind: Property(Status(InputMode()))), replacements: [
-                          (match: "Normal", replace: (kind: Text(" NORMAL "), style: (fg: "#0d1220", bg: "#e8ecf4"))),
-                          (match: "Insert", replace: (kind: Text(" INSERT "), style: (fg: "#0d1220", bg: "#a8c0ee"))),
+                          (match: "Normal", replace: (kind: Text(" NORMAL "), style: (fg: "#121316", bg: "#e8ecf4"))),
+                          (match: "Insert", replace: (kind: Text(" INSERT "), style: (fg: "#121316", bg: "#a8c0ee"))),
                       ])))
                   ], align: Center
               )),
