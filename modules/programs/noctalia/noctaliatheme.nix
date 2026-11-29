@@ -9,8 +9,8 @@
     xdg.configFile."noctalia/palettes/meow.json" = {
       source = lib.mkForce ./meow.json;
     };
-    xdg.configFile."noctalia/palettes/redesign.json" = {
-      source = lib.mkForce ./redesign.json;
+    xdg.configFile."noctalia/palettes/bluehour.json" = {
+      source = lib.mkForce ./bluehour.json;
     };
   };
 }
