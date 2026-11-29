@@ -35,7 +35,7 @@ in
                 "kitty"
                 "qt"
               ];
-              community_ids = [ ];
+              community_ids = [ "opencode" ];
             };
           };
 
