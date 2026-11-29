@@ -84,12 +84,9 @@ in
               start = [ "group:left" ];
               center = [
                 "group:center"
-                "group:media"
+                "meow-media"
               ];
-              end = [
-                "group:stats"
-                "group:status"
-              ];
+              end = [ "group:status" ];
 
               capsule_group = [
                 {
@@ -115,37 +112,15 @@ in
                   foreground = "on_surface";
                 }
                 {
-                  id = "media";
-                  members = [
-                    "meow-media"
-                    "meow-vis"
-                  ];
-                  fill = "surface_variant";
-                  opacity = 0.85;
-                  padding = 8;
-                  foreground = "on_surface";
-                }
-                {
-                  id = "stats";
-                  members = [
-                    "cpu"
-                    "mem"
-                    "net"
-                  ];
-                  fill = "surface_variant";
-                  opacity = 0.85;
-                  padding = 8;
-                  foreground = "on_surface";
-                }
-                {
                   id = "status";
                   members = [
-                    "volume"
-                    "mic"
+                    "tray"
                     "keyboard_layout"
+                    "mic"
+                    "volume"
                     "bluetooth"
                     "notifications"
-                    "tray"
+                    "session"
                   ];
                   fill = "surface_variant";
                   opacity = 0.85;
@@ -233,7 +208,7 @@ in
               empty_color = "surface_variant";
               capsule_radius = 12;
               pill_scale = 1.5;
-              active_pill_size = 1.0;
+              active_pill_size = 2.2;
               inactive_pill_size = 1.0;
               font_scale = 1.2727;
             };
@@ -257,36 +232,6 @@ in
               show_temperature = true;
               color = "on_surface";
             };
-            cpu = {
-              type = "sysmon";
-              stat = "cpu_usage";
-              custom_label = "CPU";
-              show_glyph = false;
-              visualization = "none";
-              show_value = true;
-              label_show_units = true;
-              color = "on_surface_variant";
-            };
-            mem = {
-              type = "sysmon";
-              stat = "ram_pct";
-              custom_label = "MEM";
-              show_glyph = false;
-              visualization = "none";
-              show_value = true;
-              label_show_units = true;
-              color = "on_surface_variant";
-            };
-            net = {
-              type = "sysmon";
-              stat = "net_rx";
-              custom_label = "NET";
-              show_glyph = false;
-              visualization = "none";
-              show_value = true;
-              label_show_units = true;
-              color = "on_surface_variant";
-            };
             volume = {
               show_glyph = true;
               show_label = false;
@@ -308,20 +253,17 @@ in
               show_label = false;
               color = "on_surface";
             };
-            meow-vis = {
-              type = "audio_visualizer";
-              width = 40;
-              bands = 12;
-              mirrored = true;
-              centered = true;
-              color_1 = "on_surface";
-              color_2 = "on_surface_variant";
+            tray = {
+              drawer = true;
             };
             meow-media = {
               type = "media";
+              capsule = true;
               artist_first = true;
               art_size = 18;
               hide_album_art = false;
+              hide_artist = true;
+              show_progress = true;
               max_length = 260;
               title_scroll = "on_hover";
               hide_when_no_media = true;
