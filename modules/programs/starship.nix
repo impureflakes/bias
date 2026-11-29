@@ -4,24 +4,24 @@
       enable = true;
       enableFishIntegration = true;
       settings = {
-        format = "[╭](dimmed white)[─](dimmed white)[ $username](bold #9bd7f3)[ in](dimmed white) [$directory](white)$git_branch$git_status\n[╰─❯](dimmed white) ";
+        format = "[╭](dimmed white)[─](dimmed white)[ $username](bold #a8c0ee)[ in](dimmed white) [$directory](white)$git_branch$git_status\n[╰─❯](dimmed white) ";
         username = {
           format = "[$user]($style)";
           show_always = true;
-          style_user = "bold #9bd7f3";
+          style_user = "bold #a8c0ee";
         };
         directory = {
-          format = "[ ](#9bd7f3)[$path](#9bd7f3)";
+          format = "[ ](#a8c0ee)[$path](#a8c0ee)";
           truncation_length = 3;
           truncate_to_repo = true;
           style = "";
         };
         git_branch = {
-          format = " [[ ](#f7a8c4 bold)$branch](#f7a8c4)";
+          format = " [[ ](#7fbf9b bold)$branch](#7fbf9b)";
           symbol = "";
         };
         git_status = {
-          format = "[ $all_status$ahead_behind](#9bd7f3)";
+          format = "[ $all_status$ahead_behind](#a8c0ee)";
           conflicted = "=";
           ahead = "⇡\${count}";
           behind = "⇣\${count}";
