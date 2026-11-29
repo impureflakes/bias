@@ -183,6 +183,8 @@ in
             settings_show_advanced = true;
             show_location = false;
             panel = {
+              transparency_mode = "solid";
+              control_center_placement = "floating";
               categories = false;
               placement = "centered";
               compact = false;
