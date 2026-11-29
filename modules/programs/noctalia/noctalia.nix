@@ -16,6 +16,10 @@ in
         enable = true;
         settings = {
 
+          plugins = {
+            enabled = [ "noctalia/bongocat" ];
+          };
+
           theme = {
             mode = "dark";
             pure_black_dark = true;
@@ -94,6 +98,7 @@ in
                   members = [
                     "meow-ws"
                     "meow-window"
+                    "bongocat"
                   ];
                   fill = "surface_variant";
                   opacity = 0.85;
@@ -255,6 +260,10 @@ in
             };
             tray = {
               drawer = true;
+            };
+            bongocat = {
+              type = "noctalia/bongocat:cat";
+              audio_spectrum = true;
             };
             meow-media = {
               type = "media";
