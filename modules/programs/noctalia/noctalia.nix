@@ -79,7 +79,7 @@ in
               hover_highlight = false;
               capsule = false;
               capsule_thickness = 1.0;
-              capsule_fill = "surface_variant";
+              capsule_fill = "surface_container";
               capsule_opacity = 0.85;
               capsule_padding = 10;
               compositor_blur = false;
@@ -100,7 +100,7 @@ in
                     "meow-window"
                     "bongocat"
                   ];
-                  fill = "surface_variant";
+                  fill = "surface_container";
                   opacity = 0.85;
                   padding = 10;
                   foreground = "on_surface";
@@ -111,7 +111,7 @@ in
                     "meow-clock"
                     "weather"
                   ];
-                  fill = "surface_variant";
+                  fill = "surface_container";
                   opacity = 0.85;
                   padding = 10;
                   foreground = "on_surface";
@@ -127,7 +127,7 @@ in
                     "notifications"
                     "session"
                   ];
-                  fill = "surface_variant";
+                  fill = "surface_container";
                   opacity = 0.85;
                   padding = 10;
                   foreground = "on_surface";
@@ -185,11 +185,6 @@ in
             panel = {
               transparency_mode = "solid";
               control_center_placement = "floating";
-              categories = false;
-              placement = "centered";
-              compact = false;
-              sort_by_usage = false;
-              show_icons = true;
             };
           };
 
@@ -198,7 +193,7 @@ in
           };
 
           weather = {
-            enable = true;
+            enabled = true;
           };
 
           location = {
@@ -211,10 +206,10 @@ in
               show_labels = true;
               label_source = "id";
               focused_color = "primary";
-              occupied_color = "surface_variant";
-              empty_color = "surface_variant";
+              occupied_color = "surface_container";
+              empty_color = "surface_container";
               capsule_radius = 13;
-              pill_scale = 1.65;
+              pill_scale = 1.0;
               active_pill_size = 2.2;
               inactive_pill_size = 1.0;
               font_scale = 1.18;
