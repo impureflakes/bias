@@ -24,69 +24,69 @@
           "break"
           {
             type = "custom";
-            format = "{##9AA6BD}╭─ {##A8C0EE}⋆｡°✩ system";
+            format = "{##A6B1C6}╭─ {##A8C0EE}⋆｡°✩ system";
           }
           {
             type = "os";
-            key = "{##9AA6BD}│  {##A8C0EE}  {#}";
+            key = "{##A6B1C6}│  {##A8C0EE}  {#}";
           }
           {
             type = "kernel";
-            key = "{##9AA6BD}│  {##A8C0EE}  {#}";
+            key = "{##A6B1C6}│  {##A8C0EE}  {#}";
           }
           {
             type = "packages";
-            key = "{##9AA6BD}│  {##A8C0EE}󰏖  {#}";
+            key = "{##A6B1C6}│  {##A8C0EE}󰏖  {#}";
             format = "{nix-all} nix, {flatpak-all} flatpak";
           }
           {
             type = "wm";
-            key = "{##9AA6BD}│  {##A8C0EE}󰨇  {#}";
+            key = "{##A6B1C6}│  {##A8C0EE}󰨇  {#}";
           }
           {
             type = "terminal";
-            key = "{##9AA6BD}│  {##A8C0EE}  {#}";
+            key = "{##A6B1C6}│  {##A8C0EE}  {#}";
           }
           {
             type = "shell";
-            key = "{##9AA6BD}│  {##A8C0EE}  {#}";
+            key = "{##A6B1C6}│  {##A8C0EE}  {#}";
           }
           {
             type = "localip";
-            key = "{##9AA6BD}│  {##A8C0EE}󰌗  {#}";
+            key = "{##A6B1C6}│  {##A8C0EE}󰌗  {#}";
           }
           {
             type = "custom";
-            format = "{##9AA6BD}╰─";
+            format = "{##A6B1C6}╰─";
           }
           "break"
           {
             type = "custom";
-            format = "{##9AA6BD}╭─ {##7FBF9B}⋆｡°✩ hardware";
+            format = "{##A6B1C6}╭─ {##7FBF9B}⋆｡°✩ hardware";
           }
           {
             type = "host";
-            key = "{##9AA6BD}│  {##7FBF9B}  {#}";
+            key = "{##A6B1C6}│  {##7FBF9B}  {#}";
           }
           {
             type = "gpu";
-            key = "{##9AA6BD}│  {##7FBF9B}  {#}";
+            key = "{##A6B1C6}│  {##7FBF9B}  {#}";
           }
           {
             type = "display";
-            key = "{##9AA6BD}│  {##7FBF9B}󰍹  {#}";
+            key = "{##A6B1C6}│  {##7FBF9B}󰍹  {#}";
           }
           {
             type = "memory";
-            key = "{##9AA6BD}│  {##7FBF9B}  {#}";
+            key = "{##A6B1C6}│  {##7FBF9B}  {#}";
           }
           {
             type = "disk";
-            key = "{##9AA6BD}│  {##7FBF9B}󱛟  {#}";
+            key = "{##A6B1C6}│  {##7FBF9B}󱛟  {#}";
           }
           {
             type = "custom";
-            format = "{##9AA6BD}╰─";
+            format = "{##A6B1C6}╰─";
           }
           "break"
         ];

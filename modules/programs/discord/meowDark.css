@@ -19,24 +19,24 @@
   --dnd: #e2556e;
   --idle: #d9b96a;
   --streaming: #a8c0ee;
-  --offline: #9aa6bd;
+  --offline: #a6b1c6;
 
   /* text */
   --text-normal: #e8ecf4;
-  --text-muted: #9aa6bd;
+  --text-muted: #a6b1c6;
   --text-link: #a8c0ee;
   --header-primary: #e8ecf4;
-  --header-secondary: #9aa6bd;
+  --header-secondary: #a6b1c6;
 
   /* accent */
   --brand-experiment: #a8c0ee;
   --brand-experiment-560: #7fbf9b;
 
   /* interactive states  */
-  --interactive-normal: #9aa6bd;
+  --interactive-normal: #a6b1c6;
   --interactive-hover: #e8ecf4;
   --interactive-active: #a8c0ee;
-  --interactive-muted: #9aa6bd;
+  --interactive-muted: #a6b1c6;
 
   /* semantic */
   --status-danger: #e2556e;
@@ -48,7 +48,7 @@
   --background-modifier-selected: #a8c0ee30;
 
   /* scrollbar */
-  --scrollbar-thin-thumb: #9aa6bd;
+  --scrollbar-thin-thumb: #a6b1c6;
   --scrollbar-thin-track: transparent;
 
   /* buttons */
@@ -80,8 +80,8 @@
 [fill="#84858d" i], [fill="#80848e" i],
 [style*="background-color: #84858D" i], [style*="background-color: #80848E" i],
 [style*="fill: #84858D" i], [style*="fill: #80848E" i] {
-  fill: #9aa6bd !important;
-  background-color: #9aa6bd !important;
+  fill: #a6b1c6 !important;
+  background-color: #a6b1c6 !important;
 }
 
 [fill="#45a366" i], [fill="#23a55a" i],
@@ -113,7 +113,7 @@
 }
 
 [style*="rgb(132, 133, 141)" i], [style*="rgb(128, 132, 142)" i] {
-  background-color: #9aa6bd !important;
+  background-color: #a6b1c6 !important;
 }
 
 [style*="rgb(69, 163, 102)" i], [style*="rgb(35, 165, 90)" i] {

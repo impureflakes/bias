@@ -43,7 +43,7 @@
               bg1 = mkLiteral "#0d1220";
               bg2 = mkLiteral "#151c2e";
               fg0 = mkLiteral "#e8ecf4";
-              fg1 = mkLiteral "#9aa6bd";
+              fg1 = mkLiteral "#a6b1c6";
               blue = mkLiteral "#7fbf9b";
               white = mkLiteral "#e8ecf4";
               pink = mkLiteral "#a8c0ee";

@@ -51,13 +51,13 @@ perm_sep = { fg = "#e2556e" }
 [mode]
 
 normal_main = { bg = "#a8c0ee", fg = "#0d1220", bold = true }
-normal_alt = { bg = "#151c2e", fg = "#9aa6bd" }
+normal_alt = { bg = "#151c2e", fg = "#a6b1c6" }
 
 select_main = { bg = "#a8c0ee", fg = "#0d1220", bold = true }
-select_alt = { bg = "#151c2e", fg = "#9aa6bd" }
+select_alt = { bg = "#151c2e", fg = "#a6b1c6" }
 
 unset_main = { bg = "#7fbf9b", fg = "#0d1220", bold = true }
-unset_alt = { bg = "#151c2e", fg = "#9aa6bd" }
+unset_alt = { bg = "#151c2e", fg = "#a6b1c6" }
 
 # : ]]]
 
@@ -107,7 +107,7 @@ hovered = { fg = "#a8c0ee", underline = true }
 cols = 3
 mask = { bg = "#0d1220" }
 cand = { fg = "#a8c0ee" }
-rest = { fg = "#9aa6bd" }
+rest = { fg = "#a6b1c6" }
 desc = { fg = "#e8ecf4" }
 separator = " ▶ "
 separator_style = { fg = "#e8ecf4" }
