@@ -73,7 +73,7 @@ in
               padding = 0;
               widget_spacing = 8;
               scale = 1.0;
-              font_scale = 1.4286;
+              font_scale = 1.35;
               font_weight = 700;
               font_family = config.theme.font.uiFont;
               hover_highlight = false;
@@ -81,7 +81,7 @@ in
               capsule_thickness = 1.0;
               capsule_fill = "surface_variant";
               capsule_opacity = 0.85;
-              capsule_padding = 8;
+              capsule_padding = 10;
               compositor_blur = false;
               color = "on_surface";
 
@@ -102,7 +102,7 @@ in
                   ];
                   fill = "surface_variant";
                   opacity = 0.85;
-                  padding = 8;
+                  padding = 10;
                   foreground = "on_surface";
                 }
                 {
@@ -113,7 +113,7 @@ in
                   ];
                   fill = "surface_variant";
                   opacity = 0.85;
-                  padding = 8;
+                  padding = 10;
                   foreground = "on_surface";
                 }
                 {
@@ -129,7 +129,7 @@ in
                   ];
                   fill = "surface_variant";
                   opacity = 0.85;
-                  padding = 8;
+                  padding = 10;
                   foreground = "on_surface";
                 }
               ];
@@ -211,11 +211,11 @@ in
               focused_color = "primary";
               occupied_color = "surface_variant";
               empty_color = "surface_variant";
-              capsule_radius = 12;
-              pill_scale = 1.5;
+              capsule_radius = 13;
+              pill_scale = 1.65;
               active_pill_size = 2.2;
               inactive_pill_size = 1.0;
-              font_scale = 1.2727;
+              font_scale = 1.18;
             };
             meow-window = {
               type = "active_window";
