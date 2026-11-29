@@ -12,17 +12,8 @@ hl.config({
     gaps_in = 5,
     gaps_out = 5,
     col = {
-      active_border = {
-        colors = {
-          "rgba(9bd7f3ff)",
-          "rgba(f7a8c4ff)",
-          "rgba(ffffffff)",
-          "rgba(f7a8c4ff)",
-          "rgba(9bd7f3ff)",
-        },
-        angle = 45,
-      },
-      inactive_border = "rgba(1a1a1aaa)",
+      active_border = "rgba(a8c0eeff)",
+      inactive_border = "rgba(2c3652ff)",
     },
     border_size = 3,
     allow_tearing = false,
