@@ -11,6 +11,9 @@
         enable = true;
         settings = {
           font_family = config.theme.font.monoFont;
+          bold_font = "AnnotationM Nerd Font";
+          italic_font = "AnnotationM Nerd Font";
+          bold_italic_font = "AnnotationM Nerd Font";
           font_size = 16;
           cursor_shape = "block";
           scrollback_lines = 1600;
