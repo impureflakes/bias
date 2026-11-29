@@ -414,8 +414,8 @@
             windowsMaterial = "none";
           };
           extraQuickCss = ''
-            *:not([style*="font-family"]):not([class*="username_"]):not([class*="nickname_"]):not([class*="globalName_"]) {
-                font-family:'${config.theme.font.uiFont}', 'Noto Sans Arabic', 'Noto Sans Bengali', 'Noto Sans Symbols', 'Noto Color Emoji', mono !important;
+            body {
+                font-family:'${config.theme.font.uiFont}', 'Noto Sans Arabic', 'Noto Sans Bengali', 'Noto Sans Symbols', 'Noto Color Emoji', mono;
               }
               
               :root {
