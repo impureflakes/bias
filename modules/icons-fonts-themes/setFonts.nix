@@ -4,11 +4,11 @@
       font = {
         monoFont = lib.mkOption {
           type = lib.types.str;
-          default = "Berkeley Mono";
+          default = "AnnotationM Nerd Font";
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "Roboto";
+          default = "AnnotationM Nerd Font";
         };
       };
     };
@@ -18,11 +18,11 @@
       font = {
         monoFont = lib.mkOption {
           type = lib.types.str;
-          default = "Berkeley Mono";
+          default = "AnnotationM Nerd Font";
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "Roboto";
+          default = "AnnotationM Nerd Font";
         };
       };
     };
