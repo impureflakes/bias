@@ -3,6 +3,7 @@
     programs.zsh = {
       enable = true;
       autosuggestion.enable = true;
+      autosuggestion.highlight = "fg=#9aa6bd";
       syntaxHighlighting.enable = true;
       enableCompletion = true;
       history = {
