@@ -17,7 +17,7 @@
           style = "";
         };
         git_branch = {
-          format = " [[ ](#7fbf9b bold)$branch](#7fbf9b)";
+          format = " [[ ](#a8c0ee bold)$branch](#a8c0ee)";
           symbol = "";
         };
         git_status = {
