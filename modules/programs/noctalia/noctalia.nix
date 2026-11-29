@@ -208,7 +208,7 @@ in
               style = "regular";
               show_labels = true;
               label_source = "id";
-              focused_color = "secondary";
+              focused_color = "primary";
               occupied_color = "surface_variant";
               empty_color = "surface_variant";
               capsule_radius = 12;
