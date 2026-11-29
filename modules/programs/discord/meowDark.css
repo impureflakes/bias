@@ -17,7 +17,7 @@
   /* Status indicators */
   --online: #7fbf9b;
   --dnd: #e2556e;
-  --idle: #7fbf9b;
+  --idle: #d9b96a;
   --streaming: #a8c0ee;
   --offline: #9aa6bd;
 
@@ -41,7 +41,7 @@
   /* semantic */
   --status-danger: #e2556e;
   --status-positive: #7fbf9b;
-  --status-warning: #7fbf9b;
+  --status-warning: #d9b96a;
 
   /* hover  */
   --background-modifier-hover: #a8c0ee1a;
@@ -94,8 +94,8 @@
 [fill="#ffc04e" i],
 [style*="background-color: #FFC04E" i],
 [style*="fill: #FFC04E" i] {
-  fill: #7fbf9b !important;
-  background-color: #7fbf9b !important;
+  fill: #d9b96a !important;
+  background-color: #d9b96a !important;
 }
 
 [fill="#da3e44" i], [fill="#ed4245" i],
@@ -121,7 +121,7 @@
 }
 
 [style*="rgb(255, 192, 78)" i] {
-  background-color: #7fbf9b !important;
+  background-color: #d9b96a !important;
 }
 
 [style*="rgb(218, 62, 68)" i], [style*="rgb(237, 66, 69)" i] {
