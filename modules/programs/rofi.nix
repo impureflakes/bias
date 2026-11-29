@@ -39,14 +39,14 @@
 
           theme = {
             "*" = {
-              bg0 = mkLiteral "#131116";
-              bg1 = mkLiteral "#1a191e";
-              bg2 = mkLiteral "#262330";
-              fg0 = mkLiteral "#f6e6ee";
-              fg1 = mkLiteral "#8f7a9a";
-              blue = mkLiteral "#9bd7f3";
-              white = mkLiteral "#ffffff";
-              pink = mkLiteral "#f7a8c4";
+              bg0 = mkLiteral "#0d1220";
+              bg1 = mkLiteral "#0d1220";
+              bg2 = mkLiteral "#151c2e";
+              fg0 = mkLiteral "#e8ecf4";
+              fg1 = mkLiteral "#9aa6bd";
+              blue = mkLiteral "#7fbf9b";
+              white = mkLiteral "#e8ecf4";
+              pink = mkLiteral "#a8c0ee";
 
               background-color = mkLiteral "transparent";
               text-color = mkLiteral "@fg0";
@@ -63,7 +63,7 @@
               padding = mkLiteral "0px";
               background-color = mkLiteral "@bg0";
               border = mkLiteral "0px 0px 0px 8px";
-              border-color = mkLiteral "linear-gradient(180deg, #9bd7f3, #f7a8c4, #ffffff, #f7a8c4, #9bd7f3)";
+              border-color = mkLiteral "linear-gradient(180deg, #7fbf9b, #a8c0ee, #e8ecf4, #a8c0ee, #7fbf9b)";
             };
 
             "mainbox" = {
