@@ -264,13 +264,13 @@ default_floating_size_px = { width = 1600, height = 900 }
 [[window_rule]]
 match.app_id = '^equibop$'
 default_scratchpad = "equibop"
-default_floating_size = { width = 0.9, height = 0.9 }
+default_floating_size = { width = 0.945, height = 0.945 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
 [[window_rule]]
-match.app_id = ['^spotify$', '^com\.spotify\.Client$']
+match.app_id = ['^[Ss]potify$', '^com\.spotify\.Client$']
 default_scratchpad = "spotify"
-default_floating_size = { width = 0.9, height = 0.9 }
+default_floating_size = { width = 0.945, height = 0.945 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
 [[window_rule]]
