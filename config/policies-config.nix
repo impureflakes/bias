@@ -68,6 +68,7 @@ in {
     "jid1-BoFifL9Vbdl2zQ@jetpack" = "decentraleyes";
     "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium";
     "yunah-dark@aliceonpenguins" = "yunah-dark";
+    "blue-hour@aliceonpenguins" = "bluehour";
   };
 
   Preferences = mkLockedAttrs {
