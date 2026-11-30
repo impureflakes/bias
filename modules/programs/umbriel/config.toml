@@ -247,6 +247,7 @@ match.app_id = '.*'
 background_render = true
 blur = true
 blur_ignore_alpha = 0.1
+blur_optimized = false
 
 [[window_rule]]
 match.title = '^[Pp]icture[- ]?[Ii]n[- ]?[Pp]icture'
@@ -285,6 +286,9 @@ tearing = true
 [[window_rule]]
 match.app_id = '^file_chooser$'
 default_floating = true
+default_pinned = true
+default_focused = true
+attach_to_parent = false
 default_floating_size = { width = 0.6, height = 0.6 }
 default_position = { x = 0, y = 0, anchor = "center" }
 focus_on_activate = true
