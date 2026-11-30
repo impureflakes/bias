@@ -34,6 +34,7 @@ follows_mouse = "sloppy"
 [input.cursor]
 theme = "Remus-White"
 size = 32
+follows_focus = true
 
 [layout]
 mode = "scrolling"
