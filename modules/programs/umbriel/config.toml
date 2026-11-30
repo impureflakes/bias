@@ -187,7 +187,7 @@ proportional_size = true
 
 [[scratchpad]]
 name = "spotify"
-spawn_when_empty = "spotify"
+spawn_when_empty = "sh $HOME/.config/umbriel/scripts/spotify.sh"
 proportional_size = true
 
 [[scratchpad]]
@@ -270,6 +270,7 @@ default_position = { x = 0, y = 0, anchor = "center" }
 [[window_rule]]
 match.app_id = ['^[Ss]potify$', '^com\.spotify\.Client$']
 default_scratchpad = "spotify"
+default_floating = true
 default_floating_size = { width = 0.945, height = 0.945 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
