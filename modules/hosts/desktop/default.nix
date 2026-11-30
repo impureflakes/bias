@@ -28,6 +28,7 @@
       self.nixosModules.diskAutomount
       self.nixosModules.ydotool
       self.nixosModules.opentabletdriver
+      self.nixosModules.umbriel
     ];
     specialArgs = { inherit inputs; };
   };
