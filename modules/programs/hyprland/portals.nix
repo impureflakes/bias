@@ -12,7 +12,7 @@
       };
 
       xdg.portal.config.common = {
-        "default" = "hyprland;gtk";
+        "default" = "umbriel;hyprland;gtk";
         "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
       };
 
