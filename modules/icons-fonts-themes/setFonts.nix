@@ -8,7 +8,7 @@
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "AnnotationM NF Medium";
+          default = "Shantell Sans";
         };
       };
     };
@@ -22,7 +22,7 @@
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "AnnotationM NF Medium";
+          default = "Shantell Sans";
         };
       };
     };

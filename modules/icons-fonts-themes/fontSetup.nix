@@ -72,6 +72,7 @@
         noto-fonts
         noto-fonts-cjk-sans
         noto-fonts-color-emoji
+        shantell-sans
         berkeleyMono
         sanFranciscoText
         roboto
