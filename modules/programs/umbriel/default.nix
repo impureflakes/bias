@@ -1,6 +1,10 @@
 { self, inputs, ... }: {
   flake.nixosModules.umbriel = { pkgs, lib, ... }: {
     programs.umbriel.enable = true;
+    programs.umbriel.package =
+      inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    programs.umbriel.portalPackage =
+      inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-umbriel;
   };
 
   flake.homeModules.umbrielConfig = { pkgs, lib, ... }: {

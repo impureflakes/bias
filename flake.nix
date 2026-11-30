@@ -35,6 +35,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Upstream package; nixpkgs lags behind fixes such as focusing a visible
+    # scratchpad when directional focus returns to its output.
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # hyprland = {
     #   url = "github:hyprwm/Hyprland?ref=v0.56.2";
     #   inputs.nixpkgs.follows = "nixpkgs";
