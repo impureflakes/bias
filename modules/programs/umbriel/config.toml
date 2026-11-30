@@ -115,58 +115,69 @@ offset_y = 3
 
 [animation]
 enabled = true
-duration_ms = 250
+duration_ms = 260
 curve = "easeout"
 
 [animation.windows_in]
 enabled = true
-curve = "spring:1.0,480"
-style = "slide"
+curve = "spring:0.82,900"
+style = "popin"
+scale = 0.86
 
 [animation.windows_out]
 enabled = true
-curve = "0.53,0.51,0.4,1.22"
+curve = "spring:0.90,1000"
 style = "popin"
-scale = 0.3
+scale = 0.88
 
 [animation.windows_move]
 enabled = true
-curve = "spring:1.0,480"
+curve = "spring:0.88,1000"
 
 [animation.windows_resize]
 enabled = true
-curve = "spring:1.0,480"
+curve = "spring:1.0,950"
 
 [animation.windows_opacity]
 enabled = true
-curve = "0.25,1,0.5,1"
+curve = "spring:1.0,1100"
 
 [animation.workspaces]
 enabled = true
-curve = "0.53,0.51,0.4,1.22"
+curve = "spring:0.90,950"
 style = "slide"
 
 [animation.scratchpad]
-enabled = true
-curve = "spring:1.0,500"
+enabled = false
 dim = 0.0
 blur = false
 
 [animation.dialogs]
 enabled = true
 dim = 0.3
+curve = "spring:1.0,1000"
 
 [animation.border]
 enabled = true
-curve = "spring:1.0,480"
+curve = "spring:0.90,1000"
 
 [animation.layers]
-enabled = false
+enabled = true
+curve = "spring:1.0,1000"
 
 [animation.overview]
 enabled = true
-curve = "spring:1.0,480"
-workspace_curve = "spring:1.0,1000"
+curve = "spring:0.88,950"
+workspace_curve = "spring:0.95,1100"
+
+[animation.windows_drag]
+physics = true
+stiffness = 46.0
+damping = 8.0
+coupling = 120.0
+pointer_response = 1.4
+max_displacement_px = 160.0
+settle_after_pause_s = 0.2
 
 [[scratchpad]]
 name = "equibop"
@@ -231,6 +242,8 @@ focus_on_activate = true
 [[window_rule]]
 match.app_id = '.*'
 background_render = true
+blur = true
+blur_ignore_alpha = 0.01
 
 [[window_rule]]
 match.title = '^[Pp]icture[- ]?[Ii]n[- ]?[Pp]icture'
@@ -246,13 +259,21 @@ default_floating_size_px = { width = 1600, height = 900 }
 [[window_rule]]
 match.app_id = '^equibop$'
 default_scratchpad = "equibop"
-default_maximize = true
+default_floating_size = { width = 0.9, height = 0.9 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = ['^spotify$', '^com\.spotify\.Client$']
+default_scratchpad = "spotify"
+default_floating_size = { width = 0.9, height = 0.9 }
+default_position = { x = 0, y = 0, anchor = "center" }
 
 [[window_rule]]
 match.app_id = '^kitty$'
 match.title = '.*rmpc.*'
 default_scratchpad = "rmpc"
-default_maximize = true
+default_floating_size = { width = 0.9, height = 0.9 }
+default_position = { x = 0, y = 0, anchor = "center" }
 
 [[window_rule]]
 match.app_id = '^steam_app_.*$'
