@@ -47,7 +47,7 @@
 "Mod+D" = "scratchpad-toggle equibop"
 "Mod+M" = "scratchpad-toggle spotify"
 
-"Mod+Shift+S" = "spawn noctalia msg screenshot-region --freeze-screen --save-to-file --copy-to-clipboard --no-annotate"
+"Mod+Shift+S" = "spawn sh ~/bias/modules/programs/umbriel/scripts/screenshot-region.sh"
 "Mod+Shift+C" = "spawn hyprpicker -a"
 
 "Mod+V" = "spawn noctalia msg panel-toggle clipboard"

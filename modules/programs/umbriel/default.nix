@@ -13,5 +13,6 @@
     xdg.configFile."umbriel/effects/fluid.glsl".source = ./effects/fluid.glsl;
     xdg.configFile."umbriel/effects/cursor-trail.glsl".source = ./effects/cursor-trail.glsl;
     xdg.configFile."umbriel/scripts/spotify.sh".source = ./scripts/spotify.sh;
+    xdg.configFile."umbriel/scripts/screenshot-region.sh".source = ./scripts/screenshot-region.sh;
   };
 }
