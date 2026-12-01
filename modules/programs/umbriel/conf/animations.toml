@@ -1,7 +1,3 @@
-[effects.preset.fluid]
-kind = "animation"
-shader = "../effects/fluid.glsl"
-
 [animation]
 enabled = true
 duration_ms = 240

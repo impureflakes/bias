@@ -1,0 +1,12 @@
+[effects]
+cursor = "cursor_trail"
+
+[effects.preset.fluid]
+kind = "animation"
+shader = "../effects/fluid.glsl"
+
+[effects.preset.cursor_trail]
+kind = "cursor"
+shader = "../effects/cursor-trail.glsl"
+palette = true
+radius = 96

@@ -5,6 +5,7 @@ files = [
   "conf/layout.toml",
   "conf/outputs.toml",
   "conf/appearance.toml",
+  "conf/effects.toml",
   "conf/animations.toml",
   "conf/scratchpads.toml",
   "conf/window-rules.toml",
