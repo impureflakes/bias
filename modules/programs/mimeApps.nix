@@ -89,6 +89,7 @@
           
                 # Directories
                 "inode/directory" = "dev.noctalia.luciole.desktop";
+                "x-scheme-handler/file" = "dev.noctalia.luciole.desktop";
 
                 "x-scheme-handler/discord" = "equibop-discord.desktop";
               };

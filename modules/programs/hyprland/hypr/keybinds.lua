@@ -95,7 +95,6 @@ hl.bind("SUPER + V", hl.dsp.exec_cmd(noctalia .. " panel-toggle clipboard"))
 hl.bind("SUPER + O", hl.dsp.exec_cmd(noctalia .. " bar-toggle"))
 hl.bind("CTRL + SUPER + T", hl.dsp.exec_cmd("killall -9 noctalia && sleep 1 && noctalia"))
 
--- noctalia launcher
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(noctalia .. " panel-toggle launcher"))
 
 -- Scripts

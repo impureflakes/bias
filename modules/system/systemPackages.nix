@@ -24,6 +24,7 @@
       wget
       mlocate
       gcc
+      glib
       wl-clipboard
       tree-sitter
       psmisc

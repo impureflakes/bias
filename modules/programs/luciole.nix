@@ -2,13 +2,19 @@
   flake.homeModules.luciole =
     {
       config,
+      lib,
       pkgs,
       ...
     }:
     {
       imports = [ inputs.luciole.homeModules.default ];
 
-      # Luciole shares its Places pins with GTK through the bookmarks file.
+      xdg.dataFile."dbus-1/services/org.freedesktop.FileManager1.service".text = ''
+        [D-BUS Service]
+        Name=org.freedesktop.FileManager1
+        Exec=${lib.getExe config.programs.luciole.package} --file-manager-service
+      '';
+
       gtk.gtk3.bookmarks = [
         "file://${config.home.homeDirectory}/Downloads Downloads"
         "file://${config.home.homeDirectory}/Documents Documents"
@@ -37,7 +43,6 @@
 
     programs.luciole.enable = true;
 
-    # Register the FileChooser portal backend system-wide.
     xdg.portal.extraPortals = [
       inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];

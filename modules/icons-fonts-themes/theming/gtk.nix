@@ -9,9 +9,6 @@
     let
       palette = (builtins.fromJSON (builtins.readFile ../../programs/noctalia/bluehour.json)).dark;
 
-      # Gruvbox Plus is built from KDE ColorScheme classes. Bake the palette
-      # into the SVGs at build time so GTK apps and rofi match the shell too,
-      # not just Noctalia and Luciole, which already apply the classes live.
       gruvboxPlusNoctalia = pkgs.runCommand "gruvbox-plus-noctalia-icons" { } ''
         mkdir -p $out/share/icons
         cp -r ${pkgs.gruvbox-plus-icons}/share/icons/Gruvbox-Plus-Dark \
@@ -30,9 +27,6 @@
             -e 's/(\.ColorScheme-PositiveText[^}]*color:[[:space:]]*)#[0-9a-fA-F]+/\1${palette.mTertiary}/g' \
             -e 's/(\.ColorScheme-NeutralText[^}]*color:[[:space:]]*)#[0-9a-fA-F]+/\1${palette.mTertiary}/g'
 
-        # The full-colour mimetype and app artwork is painted with literal
-        # Gruvbox hex values, so remap those too. Brand colours that are not
-        # part of the Gruvbox palette are left alone.
         grep -rlZ -E '#(282828|1d2021|3c3836|504945|665c54|7c6f64|928374|a89984|bdae93|d5c4a1|ebdbb2|fbf1c7|076678|458588|83a598|427b58|689d6a|8ec07c|b8bb26|98971a|79740e|fabd2f|d79921|b57614|fe8019|d65d0e|af3a03|fb4934|cc241d|9d0006|d3869b|b16286|8f3f71|000000|0f0f0f)' \
           $out/share/icons/Gruvbox-Plus-Noctalia --include='*.svg' |
           xargs -0 -r sed -i \
