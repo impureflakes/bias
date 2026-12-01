@@ -4,6 +4,7 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
+      backupFileExtension = "hm-backup";
       extraSpecialArgs = { inherit inputs self; };
       users.alice = {
         home.username = "alice";
