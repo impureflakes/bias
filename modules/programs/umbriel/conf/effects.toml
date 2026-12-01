@@ -1,5 +1,6 @@
 [effects]
 cursor = "cursor_trail"
+in_capture = true
 
 [effects.preset.fluid]
 kind = "animation"
