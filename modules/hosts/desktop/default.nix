@@ -29,6 +29,7 @@
       self.nixosModules.ydotool
       self.nixosModules.opentabletdriver
       self.nixosModules.umbriel
+      self.nixosModules.luciole
     ];
     specialArgs = { inherit inputs; };
   };

@@ -33,6 +33,7 @@ in
                 "gtk3"
                 "gtk4"
                 "kitty"
+                "luciole"
                 "qt"
               ];
               community_ids = [ "opencode" ];
