@@ -38,7 +38,7 @@ follows_focus = true
 
 [layout]
 mode = "scrolling"
-gap = 5
+gap = 6
 extent_presets = [0.33333, 0.5, 0.66667, 1.0]
 client_maximize = "column"
 
@@ -48,10 +48,10 @@ center_focused = "never"
 center_underfull_strip = true
 
 [layout.struts]
-top = 5
-bottom = 5
-left = 5
-right = 5
+top = 6
+bottom = 6
+left = 6
+right = 6
 
 [output.DP-1]
 mode = "3840x2160@240"
@@ -146,8 +146,7 @@ enabled = true
 curve = "spring:1.0,1250"
 
 [animation.windows_opacity]
-enabled = true
-curve = "spring:1.0,1100"
+enabled = false
 
 [animation.workspaces]
 enabled = true
@@ -160,17 +159,14 @@ dim = 0.0
 blur = false
 
 [animation.dialogs]
-enabled = true
+enabled = false
 dim = 0.3
-curve = "spring:1.0,1000"
 
 [animation.border]
-enabled = true
-curve = "spring:1.0,1100"
+enabled = false
 
 [animation.layers]
-enabled = true
-curve = "spring:1.0,1100"
+enabled = false
 
 [animation.overview]
 enabled = true
@@ -315,14 +311,14 @@ blur_popups = true
 "Mod+K" = "window-focus-or-output-up"
 "Mod+J" = "window-focus-or-output-down"
 
-"Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+Right" = "column-move-right"
-"Mod+Shift+Up" = "window-move-up"
-"Mod+Shift+Down" = "window-move-down"
-"Mod+Shift+H" = "column-move-left"
-"Mod+Shift+L" = "column-move-right"
-"Mod+Shift+K" = "window-move-up"
-"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+Left" = "window-move-or-output-left"
+"Mod+Shift+Right" = "window-move-or-output-right"
+"Mod+Shift+Up" = "window-move-or-output-up"
+"Mod+Shift+Down" = "window-move-or-output-down"
+"Mod+Shift+H" = "window-move-or-output-left"
+"Mod+Shift+L" = "window-move-or-output-right"
+"Mod+Shift+K" = "window-move-or-output-up"
+"Mod+Shift+J" = "window-move-or-output-down"
 
 "Mod+Ctrl+L" = "window-cycle-primary-extent"
 "Mod+Ctrl+H" = "window-cycle-primary-extent-back"
