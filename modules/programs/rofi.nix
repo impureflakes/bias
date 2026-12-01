@@ -19,7 +19,7 @@
             font = "${config.theme.font.uiFont} 19";
             modi = "drun,run,window";
             show-icons = true;
-            icon-theme = "Papirus-Dark";
+            icon-theme = "Gruvbox-Plus-Noctalia";
             display-drun = " Apps";
             display-run = " Run";
             display-window = " Window";
