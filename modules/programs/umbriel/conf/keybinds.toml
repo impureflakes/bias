@@ -54,5 +54,5 @@
 "Mod+O" = "spawn noctalia msg bar-toggle"
 "Ctrl+Mod+T" = "spawn sh -c 'killall -9 noctalia && sleep 1 && noctalia'"
 
-"Mod+Space" = "spawn rofi -show drun"
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Alt+V" = "spawn bash ~/bias/scripts/ihatedialogue.sh"
