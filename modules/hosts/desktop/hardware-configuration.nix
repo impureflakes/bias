@@ -43,7 +43,7 @@
       fileSystems."/mnt/games" =
         { device = "/dev/disk/by-uuid/e95e9514-41e1-4adc-8a8e-3e9f164c44ab";
           fsType = "ext4";
-          options = [ "noatime" ];
+          options = [ "noatime" "x-gvfs-show" "x-gvfs-name=Games" ];
         };
     
       swapDevices =
