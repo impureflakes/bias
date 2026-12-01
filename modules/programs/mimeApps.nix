@@ -1,5 +1,18 @@
 { self, inputs, ... }: {
     flake.homeModules.mimeApps = { pkgs, lib, ... }: {
+          home.file.".local/share/applications/equibop-discord.desktop".text = ''
+            [Desktop Entry]
+            Type=Application
+            Name=Equibop
+            Exec=equibop %U
+            Icon=equibop
+            Terminal=false
+            NoDisplay=true
+            MimeType=x-scheme-handler/discord;
+            Categories=Network;InstantMessaging;Chat;
+            StartupWMClass=Equibop
+          '';
+
           xdg.mimeApps = {
               enable = true;
               defaultApplications = {
@@ -76,6 +89,8 @@
           
                 # Directories
                 "inode/directory" = "yazi.desktop";
+
+                "x-scheme-handler/discord" = "equibop-discord.desktop";
               };
           };
       };
