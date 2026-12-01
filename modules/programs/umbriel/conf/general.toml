@@ -1,0 +1,17 @@
+[general]
+autostart = ["noctalia", "ydotoold", "mpd-discord-rpc"]
+mod_key = "Super"
+xwayland = true
+xwayland_native_resolution = true
+show_cheatsheet = false
+focus_on_activate = false
+
+[environment]
+XCURSOR_THEME = "Remus-White"
+XCURSOR_SIZE = "32"
+OZONE_PLATFORM = "wayland"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+XDG_MENU_PREFIX = "plasma-"
+SDL_VIDEODRIVER = "wayland"

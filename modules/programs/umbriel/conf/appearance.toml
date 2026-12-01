@@ -1,0 +1,45 @@
+[colors]
+background = "#121316"
+text_primary = "#e8ecf4"
+text_muted = "#a6b1c6"
+accent_primary = "#a8c0ee"
+accent_secondary = "#7fbf9b"
+warning = "#d9b96a"
+error = "#e2556e"
+insert_hint = "#a8c0ee80"
+backdrop = "#0a0b0d"
+shadow = "#0000004d"
+
+[colors.border]
+focused = "#a8c0ee"
+unfocused = "#34383f"
+outer = "#121316"
+
+[colors.overview]
+background_tint = "#0a0b0d66"
+workspace_background = "#00000044"
+badge = "#a8c0ee"
+
+[appearance]
+prefer_no_csd = true
+border_width = 3
+outer_border_width = 0
+corner_radius = 12
+drag_opacity = 1.0
+opaque_fullscreen = true
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 4
+noise = 0.01
+brightness = 1.0
+contrast = 1.05
+saturation = 1.22
+
+[appearance.shadow]
+enabled = true
+softness = 18
+offset_x = 0
+offset_y = 3

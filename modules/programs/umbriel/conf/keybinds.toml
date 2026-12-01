@@ -1,0 +1,58 @@
+[keybinds]
+"Mod+Left" = "window-focus-or-output-left"
+"Mod+Right" = "window-focus-or-output-right"
+"Mod+Up" = "window-focus-or-output-up"
+"Mod+Down" = "window-focus-or-output-down"
+"Mod+H" = "window-focus-or-output-left"
+"Mod+L" = "window-focus-or-output-right"
+"Mod+K" = "window-focus-or-output-up"
+"Mod+J" = "window-focus-or-output-down"
+
+"Mod+Shift+Left" = "window-move-or-output-left"
+"Mod+Shift+Right" = "window-move-or-output-right"
+"Mod+Shift+Up" = "window-move-or-output-up"
+"Mod+Shift+Down" = "window-move-or-output-down"
+"Mod+Shift+H" = "window-move-or-output-left"
+"Mod+Shift+L" = "window-move-or-output-right"
+"Mod+Shift+K" = "window-move-or-output-up"
+"Mod+Shift+J" = "window-move-or-output-down"
+
+"Mod+Ctrl+L" = "window-cycle-primary-extent"
+"Mod+Ctrl+H" = "window-cycle-primary-extent-back"
+
+"Alt+F4" = "window-close"
+"Mod+Q" = "window-close"
+"Mod+Alt+Space" = "window-toggle-floating"
+"Mod+F" = "window-toggle-fullscreen"
+
+"Ctrl+Mod+Down" = "workspace-next"
+"Ctrl+Mod+Up" = "workspace-previous"
+"Ctrl+Mod+J" = "workspace-next"
+"Ctrl+Mod+K" = "workspace-previous"
+"Ctrl+Mod+Shift+Down" = "window-move-to-workspace-next"
+"Ctrl+Mod+Shift+Up" = "window-move-to-workspace-previous"
+"Ctrl+Mod+Shift+J" = "window-move-to-workspace-next"
+"Ctrl+Mod+Shift+K" = "window-move-to-workspace-previous"
+
+"Mod+WheelDown" = "workspace-next"
+"Mod+WheelUp" = "workspace-previous"
+
+"Mod+T" = "spawn kitty -1"
+"Mod+E" = "spawn kitty -1 yazi"
+"Mod+W" = "spawn firefox"
+"Mod+C" = "spawn kitty -1 nvim"
+"Ctrl+Mod+V" = "spawn pavucontrol-qt"
+"Ctrl+Shift+Escape" = "spawn kitty -1 btop"
+
+"Mod+D" = "scratchpad-toggle equibop"
+"Mod+M" = "scratchpad-toggle spotify"
+
+"Mod+Shift+S" = "spawn noctalia msg screenshot-region --freeze-screen --save-to-file --copy-to-clipboard --no-annotate"
+"Mod+Shift+C" = "spawn hyprpicker -a"
+
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+O" = "spawn noctalia msg bar-toggle"
+"Ctrl+Mod+T" = "spawn sh -c 'killall -9 noctalia && sleep 1 && noctalia'"
+
+"Mod+Space" = "spawn rofi -show drun"
+"Alt+V" = "spawn bash ~/bias/scripts/ihatedialogue.sh"

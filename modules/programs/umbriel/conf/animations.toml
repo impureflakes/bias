@@ -1,0 +1,61 @@
+[effects.preset.fluid]
+kind = "animation"
+shader = "../effects/fluid.glsl"
+
+[animation]
+enabled = true
+duration_ms = 240
+curve = "easeout"
+
+[animation.windows_in]
+enabled = true
+curve = "spring:1.0,1100"
+style = "popin"
+scale = 0.96
+effect = "fluid"
+
+[animation.windows_out]
+enabled = true
+curve = "spring:1.0,1300"
+style = "popin"
+scale = 0.97
+effect = "fluid"
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1.0,1200"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1.0,1250"
+
+[animation.windows_opacity]
+enabled = false
+
+[animation.workspaces]
+enabled = true
+curve = "spring:1.0,1000"
+style = "slide"
+
+[animation.scratchpad]
+enabled = false
+dim = 0.0
+blur = false
+
+[animation.dialogs]
+enabled = false
+dim = 0.3
+
+[animation.border]
+enabled = false
+
+[animation.layers]
+enabled = false
+
+[animation.overview]
+enabled = true
+curve = "spring:1.0,1050"
+workspace_curve = "spring:1.0,900"
+
+[animation.windows_drag]
+physics = false

@@ -9,6 +9,7 @@
 
   flake.homeModules.umbrielConfig = { pkgs, lib, ... }: {
     xdg.configFile."umbriel/config.toml".source = ./config.toml;
+    xdg.configFile."umbriel/conf".source = ./conf;
     xdg.configFile."umbriel/effects/fluid.glsl".source = ./effects/fluid.glsl;
     xdg.configFile."umbriel/scripts/spotify.sh".source = ./scripts/spotify.sh;
   };

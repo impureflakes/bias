@@ -1,0 +1,13 @@
+[[scratchpad]]
+name = "equibop"
+spawn_when_empty = "equibop"
+proportional_size = true
+
+[[scratchpad]]
+name = "spotify"
+spawn_when_empty = "sh $HOME/.config/umbriel/scripts/spotify.sh"
+proportional_size = true
+
+[[scratchpad]]
+name = "rmpc"
+proportional_size = true

@@ -1,0 +1,104 @@
+[[window_rule]]
+match.title = [
+  '^Open File',
+  '^Select a File',
+  '^Choose wallpaper',
+  '^Open Folder',
+  '^Save As',
+  '^Library',
+  '^File Upload',
+  '.*wants to save$',
+  '.*wants to open$',
+  '.*Welcome',
+  '^[Pp]icture[- ]?[Ii]n[- ]?[Pp]icture',
+  '.*is sharing (a window|your screen).*',
+  '^Friends List',
+  '^Volume Control',
+]
+default_floating = true
+
+[[window_rule]]
+match.app_id = [
+  '^blueberry\.py$',
+  '^guifetch$',
+  '^nm-connection-editor$',
+  '.*plasmawindowed.*',
+  '^kcm_.*',
+  '.*bluedevilwizard.*',
+  '^org\.freedesktop\.impl\.portal\.desktop\.kde$',
+  '^xdg-desktop-portal-gtk$',
+  '^pavucontrol-qt$',
+  '^moe\.launcher\.an-anime-game-launcher$',
+]
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = [
+  '^org\.gnome\.Nautilus$',
+  '.*firefox.*',
+  '^zen.*',
+  '^helium.*',
+  '^brave-origin-.*',
+  '^dev\.noctalia\.Noctalia\.Settings$',
+  '^[bB]itwarden$',
+  '^[fF]augus-.*',
+  '^org\.prismlauncher\.PrismLauncher$',
+]
+focus_on_activate = true
+
+[[window_rule]]
+match.app_id = '.*'
+background_render = true
+blur = true
+blur_ignore_alpha = 0.1
+blur_optimized = false
+
+[[window_rule]]
+match.title = '^[Pp]icture[- ]?[Ii]n[- ]?[Pp]icture'
+default_floating = true
+default_pinned = true
+
+[[window_rule]]
+match.app_id = '^org\.vinegarhq\.Sober$'
+match.title = '.*Join.*'
+default_floating = true
+default_floating_size_px = { width = 1600, height = 900 }
+
+[[window_rule]]
+match.app_id = '^equibop$'
+default_scratchpad = "equibop"
+default_floating_size = { width = 0.945, height = 0.945 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = ['^[Ss]potify$', '^com\.spotify\.Client$']
+default_scratchpad = "spotify"
+default_floating = true
+default_floating_size = { width = 0.945, height = 0.945 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = '^kitty$'
+match.title = '.*rmpc.*'
+default_scratchpad = "rmpc"
+default_floating_size = { width = 0.9, height = 0.9 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = '^steam_app_.*$'
+tearing = true
+
+[[window_rule]]
+match.app_id = '^file_chooser$'
+default_floating = true
+default_pinned = true
+default_focused = true
+attach_to_parent = false
+default_floating_size = { width = 0.6, height = 0.6 }
+default_position = { x = 0, y = 0, anchor = "center" }
+focus_on_activate = true
+
+[[window_rule]]
+match.is_alone = true
+default_scrolling_extent = 1.0

@@ -1,0 +1,19 @@
+[input.keyboard]
+layout = "us,cz"
+variant = ",coder"
+options = "grp:alt_shift_toggle"
+repeat_rate = 50
+repeat_delay = 275
+numlock_toggle = true
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = -0.7
+
+[input.focus]
+follows_mouse = "sloppy"
+
+[input.cursor]
+theme = "Remus-White"
+size = 32
+follows_focus = true
