@@ -90,7 +90,7 @@ match.app_id = '^steam_app_.*$'
 tearing = true
 
 [[window_rule]]
-match.app_id = '^file_chooser$'
+match.app_id = '^dev\.noctalia\.luciole-chooser$'
 default_floating = true
 default_pinned = true
 default_focused = true

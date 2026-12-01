@@ -10,7 +10,7 @@
 local noctalia = "noctalia msg"
 local terminal = "kitty -1"
 -- local music = "kitty -1 rmpc"
-local filemanager = "kitty -1 yazi"
+local filemanager = "luciole"
 local browser = "firefox"
 local editor = "kitty -1 nvim"
 

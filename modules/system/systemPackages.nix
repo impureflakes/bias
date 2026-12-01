@@ -23,7 +23,6 @@
       ffmpeg
       wget
       mlocate
-      xdg-desktop-portal-termfilechooser
       gcc
       wl-clipboard
       tree-sitter

@@ -117,8 +117,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-  name = "filepickeryazi",
-  match = { class = "file_chooser" },
+  name = "luciole-file-chooser",
+  match = { class = "dev.noctalia.luciole-chooser" },
   center = true,
   focus_on_activate = true,
   float = true,

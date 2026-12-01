@@ -38,7 +38,7 @@
 "Mod+WheelUp" = "workspace-previous"
 
 "Mod+T" = "spawn kitty -1"
-"Mod+E" = "spawn kitty -1 yazi"
+"Mod+E" = "spawn luciole"
 "Mod+W" = "spawn firefox"
 "Mod+C" = "spawn kitty -1 nvim"
 "Ctrl+Mod+V" = "spawn pavucontrol-qt"
