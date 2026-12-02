@@ -24,12 +24,12 @@
       self.nixosModules.flatpak
       self.nixosModules.locateService
       self.nixosModules.docker
-      self.nixosModules.sddm
       self.nixosModules.diskAutomount
       self.nixosModules.ydotool
       self.nixosModules.opentabletdriver
       self.nixosModules.umbriel
       self.nixosModules.luciole
+      self.nixosModules.noctalia-greeter
     ];
     specialArgs = { inherit inputs; };
   };
