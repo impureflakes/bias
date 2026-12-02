@@ -29,7 +29,7 @@ drag_opacity = 1.0
 opaque_fullscreen = true
 
 [appearance.blur]
-enabled = true
+enabled = false
 optimized = true
 passes = 2
 radius = 4
