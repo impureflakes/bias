@@ -20,6 +20,15 @@ in
             enabled = [ "noctalia/bongocat" ];
           };
 
+          shell.launcher = {
+            compact = true;
+            show_settings_button = false;
+            show_navigation_labels = false;
+            category_icons_only = true;
+            default_view = "all";
+            width = 680;
+          };
+
           theme = {
             mode = "dark";
             pure_black_dark = true;
