@@ -35,6 +35,8 @@
             "network.cookie.cookieBehavior" = 5;
             "dom.battery.enabled" = false;
             "gfx.webrender.all" = true;
+            # Scale the whole browser on a 4K display running at 100%.
+            "layout.css.devPixelsPerPx" = "1.25";
             "network.http.http3.enabled" = true;
             "network.socket.ip_addr_any.disabled" = true;
             "browser.ai.control.default" = "none";
