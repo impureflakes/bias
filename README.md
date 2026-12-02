@@ -5,11 +5,13 @@ My take on NixOS with a [Dendritic structure](https://github.com/mightyiam/dendr
 | | |
 |---|---|
 | OS | [NixOS](https://nixos.org/) |
-| WM | [Hyprland](https://github.com/hyprwm/Hyprland) |
+| Compositor | [Umbriel](https://github.com/noctalia-dev/umbriel) + [Hyprland](https://github.com/hyprwm/Hyprland) |
 | Shell | [zsh](https://www.zsh.org/) |
 | Terminal | [kitty](https://github.com/kovidgoyal/kitty) |
 | Editor | [neovim](https://neovim.io/) through [nvf](https://github.com/NotAShelf/nvf) |
-| Files | [Yazi](https://yazi-rs.github.io/) |
-| Bar | [Noctalia v5](https://github.com/noctalia-dev) |
+| Files | [Luciole](https://github.com/noctalia-dev/luciole) (GUI) + [Yazi](https://yazi-rs.github.io/) (TUI) |
+| Bar & launcher | [Noctalia v5](https://github.com/noctalia-dev/noctalia) |
+| Icons | [Gruvbox Plus](https://github.com/SylEleuth/gruvbox-plus-icon-pack) with the bluehour palette baked in |
+| Fonts | [Fredoka](https://fonts.google.com/specimen/Fredoka) (UI) + [Berkeley Mono](https://berkeleygraphics.com/typefaces/berkeley-mono/) (mono) |
 | Music | [mpd](https://www.musicpd.org/) + [rmpc](https://rmpc.mierak.dev/) |
 | Browser | [Firefox](https://www.mozilla.org/firefox/) |
