@@ -73,21 +73,11 @@
         noto-fonts-cjk-sans
         noto-fonts-color-emoji
         shantell-sans
-        nunito
-        quicksand
-        figtree
-        plus-jakarta-sans
-        dm-sans
-        atkinson-hyperlegible-next
-        inter
-        geist-font
         (google-fonts.override {
           fonts = [
-            "Varela Round"
-            "Fredoka"
             "M PLUS Rounded 1c"
             "Zen Maru Gothic"
-            "Outfit"
+            "Fredoka"
           ];
         })
         berkeleyMono
