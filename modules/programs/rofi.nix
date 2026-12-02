@@ -12,7 +12,7 @@
           inherit (config.lib.formats.rasi) mkLiteral;
         in
         {
-          enable = true;
+          enable = false;
           package = pkgs.rofi;
           settings = {
             terminal = "${pkgs.kitty}/bin/kitty";
