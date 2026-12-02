@@ -187,7 +187,7 @@ in
             clipboard_history_max_entries = 100;
             corner_radius_scale = 0.55;
             date_format = "{:%A}, {:/%d/%m/%Y}";
-            font_family = config.theme.font.uiFont;
+            font_family = "${config.theme.font.uiFont} Medium";
             greeter_sync.auto_sync = true;
             lang = "en";
             polkit_agent = true;
