@@ -195,6 +195,7 @@ in
             panel = {
               transparency_mode = "solid";
               control_center_placement = "floating";
+              wallpaper_placement = "floating";
             };
           };
 
