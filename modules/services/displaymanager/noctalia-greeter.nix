@@ -19,6 +19,7 @@
       services.displayManager.noctalia-greeter = {
         enable = true;
         package = pkgs.noctalia-greeter;
+        passwordlessSyncUsers = [ "alice" ];
 
         settings = {
           session.default = "Umbriel";
@@ -47,8 +48,6 @@
               hover = palette.mHover;
               on_hover = palette.mOnHover;
             };
-
-            wallpaper.fill_color = palette.mSurface;
           };
         };
       };
