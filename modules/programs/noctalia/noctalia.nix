@@ -239,7 +239,6 @@ in
               type = "clock";
               format = "{:%a %d/%m} · {:%H:%M}";
               tooltip_format = "{:%A, %d %B %Y}";
-              font_weight = 700;
               color = "on_surface";
             };
             weather = {
