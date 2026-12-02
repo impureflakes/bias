@@ -61,7 +61,7 @@
             @-moz-document url-prefix("http") {
               :root,
               body,
-              body *:not(i):not(svg):not(use):not(img):not(pre):not(code):not(kbd):not(samp):not(tt):not([class*="icon"]):not([class*="symbol"]):not([class*="fa-"]):not([class*="mdi"]):not([class*="glyph"]):not(.fa):not(.fas):not(.far):not(.fab):not([aria-hidden="true"]) {
+              body *:not(i, svg, use, img, pre, code, kbd, samp, tt, [class*="icon"], [class*="symbol"], [class*="fa-"], [class*="mdi"], [class*="glyph"], .fa, .fas, .far, .fab, [aria-hidden="true"]) {
                 font-family: "${config.theme.font.uiFont}", "Noto Sans", "Noto Sans CJK JP", "Noto Color Emoji", "Noto Sans Symbols 2", sans-serif !important;
               }
             }
