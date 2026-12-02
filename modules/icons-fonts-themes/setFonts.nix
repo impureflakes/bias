@@ -4,7 +4,7 @@
       font = {
         monoFont = lib.mkOption {
           type = lib.types.str;
-          default = "AnnotationM NF Medium";
+          default = "Berkeley Mono";
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
@@ -18,7 +18,7 @@
       font = {
         monoFont = lib.mkOption {
           type = lib.types.str;
-          default = "AnnotationM NF Medium";
+          default = "Berkeley Mono";
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
