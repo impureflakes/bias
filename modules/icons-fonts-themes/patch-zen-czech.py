@@ -6,6 +6,7 @@ rounded base letters. This uses Zen's own circumflex mark, flipped vertically,
 as the caron so the base and the accent stay in the same typeface.
 """
 
+import math
 import sys
 
 from fontTools.misc.transform import Transform
@@ -20,8 +21,6 @@ CARON = {
     0x010D: ("c", "ccaron"),
     0x0159: ("r", "rcaron"),
     0x017E: ("z", "zcaron"),
-    0x010F: ("d", "dcaron"),
-    0x0165: ("t", "tcaron"),
     0x0148: ("n", "ncaron"),
     0x011A: ("E", "Ecaron"),
     0x0160: ("S", "Scaron"),
@@ -36,6 +35,11 @@ CARON = {
 RING = {
     0x016F: ("u", "uring"),
     0x016E: ("U", "Uring"),
+}
+# Czech d/t use the postscript caron, a slanted stroke beside the ascender.
+POSTSCRIPT = {
+    0x010F: ("d", "dcaron", 5, 8),
+    0x0165: ("t", "tcaron", 6, 28),
 }
 CARON_CP = 0x030C
 RING_CP = 0x030A
@@ -62,6 +66,9 @@ def patch(src, dst):
     ring = glyf[cmap[RING_CP]]
     rx_min, ry_min, rx_max, ry_max = ring.xMin, ring.yMin, ring.xMax, ring.yMax
     ring_center_x = (rx_min + rx_max) / 2.0
+
+    apostrophe = glyf[cmap[0x0027]]
+    x_height = glyf[cmap[0x0078]].yMax
 
     def new_simple(name, advance, draw):
         pen = TTGlyphPen(glyf)
@@ -92,6 +99,42 @@ def patch(src, dst):
             if table.isUnicode():
                 table.cmap[cp] = name
 
+    def compose_postscript(name, base_name, cp, x_gap, bottom_offset):
+        base = glyf[base_name]
+        advance = hmtx[base_name][0]
+        angle = math.radians(-18)
+        scale = 0.9
+        c, s = math.cos(angle), math.sin(angle)
+        rotation = Transform(c * scale, s * scale, -s * scale, c * scale, 0, 0)
+
+        probe = TTGlyphPen(None)
+        apostrophe.draw(TransformPen(probe, rotation), glyf)
+        mark = probe.glyph()
+        mark.recalcBounds(None)
+
+        left = base.xMax + x_gap
+        bottom = x_height + bottom_offset
+        transform = Transform(
+            rotation.xx,
+            rotation.xy,
+            rotation.yx,
+            rotation.yy,
+            left - mark.xMin,
+            bottom - mark.yMin,
+        )
+
+        pen = TTGlyphPen(glyf)
+        base.draw(pen, glyf)
+        apostrophe.draw(TransformPen(pen, transform), glyf)
+        glyph = pen.glyph()
+        glyf[name] = glyph
+        glyph.recalcBounds(glyf)
+        hmtx[name] = (max(advance, left + (mark.xMax - mark.xMin) + 20), glyph.xMin)
+        order.append(name)
+        for table in font["cmap"].tables:
+            if table.isUnicode():
+                table.cmap[cp] = name
+
     for cp, (base_name, name) in CARON.items():
         uppercase = base_name.isupper()
         compose(name, base_name, cp, circumflex, accent_center_x, cy_min, uppercase)
@@ -99,6 +142,9 @@ def patch(src, dst):
     for cp, (base_name, name) in RING.items():
         uppercase = base_name.isupper()
         compose(name, base_name, cp, ring, ring_center_x, ry_min, uppercase)
+
+    for cp, (base_name, name, x_gap, bottom_offset) in POSTSCRIPT.items():
+        compose_postscript(name, base_name, cp, x_gap, bottom_offset)
 
     # Add the combining caron so decomposed text also stays in this font.
     def draw_caron(pen):
