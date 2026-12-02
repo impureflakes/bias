@@ -13,7 +13,7 @@ My take on NixOS with a [Dendritic structure](https://github.com/mightyiam/dendr
 | Files | [Luciole](https://github.com/noctalia-dev/luciole) (GUI) + [Yazi](https://yazi-rs.github.io/) (TUI) |
 | Bar & launcher | [Noctalia v5](https://github.com/noctalia-dev/noctalia) |
 | Icons | [Gruvbox Plus](https://github.com/SylEleuth/gruvbox-plus-icon-pack) with the bluehour palette baked in |
-| Fonts | [Fredoka](https://fonts.google.com/specimen/Fredoka) (UI) + [Berkeley Mono](https://berkeleygraphics.com/typefaces/berkeley-mono/) (mono) |
+| Fonts | [Zen Maru Gothic](https://fonts.google.com/specimen/Zen+Maru+Gothic) (UI, Medium) + [Berkeley Mono](https://berkeleygraphics.com/typefaces/berkeley-mono/) (mono) |
 | Music | [mpd](https://www.musicpd.org/) + [rmpc](https://rmpc.mierak.dev/) |
 | Browser | [Firefox](https://www.mozilla.org/firefox/) |
 

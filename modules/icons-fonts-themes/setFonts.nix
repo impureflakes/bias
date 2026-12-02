@@ -8,7 +8,7 @@
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "Fredoka";
+          default = "Zen Maru Gothic";
         };
       };
     };
@@ -22,7 +22,7 @@
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "Fredoka";
+          default = "Zen Maru Gothic";
         };
       };
     };

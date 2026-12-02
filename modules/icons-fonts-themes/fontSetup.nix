@@ -54,6 +54,16 @@
           platforms = lib.platforms.all;
         };
       };
+      zenMaruGothicAll = pkgs.google-fonts.override {
+        fonts = [ "Zen Maru Gothic" ];
+      };
+      # Install only Medium and Bold so apps that ask for Regular resolve to
+      # Medium. Leaving Regular installed makes the default text too thin.
+      zenMaruGothic = pkgs.runCommand "zen-maru-gothic-medium-bold" { } ''
+        mkdir -p $out/share/fonts/truetype
+        install -m 444 ${zenMaruGothicAll}/share/fonts/truetype/ZenMaruGothic-Medium.ttf $out/share/fonts/truetype/
+        install -m 444 ${zenMaruGothicAll}/share/fonts/truetype/ZenMaruGothic-Bold.ttf $out/share/fonts/truetype/
+      '';
     in
     {
       nixpkgs.config.allowUnfreePredicate =
@@ -74,12 +84,9 @@
         noto-fonts-color-emoji
         shantell-sans
         (google-fonts.override {
-          fonts = [
-            "M PLUS Rounded 1c"
-            "Zen Maru Gothic"
-            "Fredoka"
-          ];
+          fonts = [ "M PLUS Rounded 1c" ];
         })
+        zenMaruGothic
         berkeleyMono
         sanFranciscoText
         roboto
