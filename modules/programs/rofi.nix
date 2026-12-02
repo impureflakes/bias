@@ -16,7 +16,7 @@
           package = pkgs.rofi;
           settings = {
             terminal = "${pkgs.kitty}/bin/kitty";
-            font = "${config.theme.font.uiFont} Medium 19";
+            font = "${config.theme.font.uiFontMedium} 19";
             modi = "drun,run,window";
             show-icons = true;
             icon-theme = "Gruvbox-Plus-Noctalia";
@@ -51,7 +51,7 @@
               background-color = mkLiteral "transparent";
               text-color = mkLiteral "@fg0";
 
-              font = "${config.theme.font.uiFont} Medium 19";
+              font = "${config.theme.font.uiFontMedium} 19";
             };
 
             "window" = {
