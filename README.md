@@ -6,6 +6,7 @@ My take on NixOS with a [Dendritic structure](https://github.com/mightyiam/dendr
 |---|---|
 | OS | [NixOS](https://nixos.org/) |
 | Compositor | [Umbriel](https://github.com/noctalia-dev/umbriel) |
+| Login | [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) |
 | Shell | [zsh](https://www.zsh.org/) |
 | Terminal | [kitty](https://github.com/kovidgoyal/kitty) |
 | Editor | [neovim](https://neovim.io/) through [nvf](https://github.com/NotAShelf/nvf) |
@@ -16,4 +17,4 @@ My take on NixOS with a [Dendritic structure](https://github.com/mightyiam/dendr
 | Music | [mpd](https://www.musicpd.org/) + [rmpc](https://rmpc.mierak.dev/) |
 | Browser | [Firefox](https://www.mozilla.org/firefox/) |
 
-Hyprland and rofi configurations are kept in the repo but disabled.
+Hyprland, rofi, SDDM, and thyx configurations are kept in the repo but disabled.
