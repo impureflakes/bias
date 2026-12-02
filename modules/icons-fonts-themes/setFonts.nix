@@ -8,7 +8,7 @@
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "Shantell Sans";
+          default = "Fredoka";
         };
       };
     };
@@ -22,7 +22,7 @@
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
-          default = "Shantell Sans";
+          default = "Fredoka";
         };
       };
     };
