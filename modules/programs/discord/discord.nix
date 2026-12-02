@@ -383,8 +383,8 @@
                   }
                   {
                     name = "italicize-messages";
-                    find = ''^(?!.*https?:\/\/)([\s\S]+)$'';
-                    replace = "_$1_";
+                    find = ''^(?!.*(?:https?:\/\/|\bwww\.))([\s\S]+)$'';
+                    replace = "-# _$1_";
                     onlyIfIncludes = "";
                     scope = "myMessages";
                     id = "9d4b2f6a-3e7c-48a1-b95d-1f6e0a8c4d72";
@@ -427,5 +427,11 @@
           '';
         };
       };
+      # Equibop and Equicord rewrite these at runtime, replacing the Home
+      # Manager links with regular files. Force the generated files so
+      # activation does not fail trying to back them up on every run.
+      home.file."${config.xdg.configHome}/equibop/settings.json".force = true;
+      home.file."${config.xdg.configHome}/equibop/settings/settings.json".force = true;
+      home.file."${config.xdg.configHome}/equibop/settings/quickCss.css".force = true;
     };
 }
