@@ -1,4 +1,5 @@
 [keybinds]
+"Super" = "overview-toggle"
 "Mod+Left" = "window-focus-or-output-left"
 "Mod+Right" = "window-focus-or-output-right"
 "Mod+Up" = "window-focus-or-output-up"

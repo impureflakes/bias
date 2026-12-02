@@ -191,6 +191,8 @@ in
             greeter_sync.auto_sync = true;
             lang = "en";
             polkit_agent = true;
+            umbriel_overview_type_to_launch_enabled = true;
+            umbriel_overview_close_on_launch_enabled = true;
             settings_show_advanced = true;
             show_location = false;
             panel = {
