@@ -2,7 +2,7 @@ vec4 animation(vec2 uv) {
   float visible =
       umbriel_direction > 0.0 ? umbriel_clamped_progress : 1.0 - umbriel_clamped_progress;
 
-  float from = umbriel_direction > 0.0 ? 0.96 : 0.001;
+  float from = umbriel_direction > 0.0 ? 0.86 : 0.001;
   float scale = mix(from, 1.0, visible);
   float settle = (1.0 - visible) * (1.0 - visible);
 
