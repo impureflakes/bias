@@ -6,8 +6,32 @@
       pkgs,
       ...
     }:
+    let
+      bookmarkIcons = {
+        "file://${config.home.homeDirectory}/Downloads" = "download";
+        "file://${config.home.homeDirectory}/Documents" = "file-text";
+        "file://${config.home.homeDirectory}/Pictures" = "photo";
+        "file://${config.home.homeDirectory}/Music" = "music";
+        "file://${config.home.homeDirectory}/Videos" = "video";
+        "file://${config.home.homeDirectory}/Projects" = "briefcase";
+        "file://${config.home.homeDirectory}/bias" = "code";
+      };
+      bookmarkIconPython = pkgs.python3.withPackages (ps: [ ps."tomli-w" ]);
+      setBookmarkIcons = pkgs.writeShellScriptBin "luciole-bookmark-icons" ''
+        if ${pkgs.procps}/bin/pgrep -x luciole >/dev/null 2>&1; then
+          echo "luciole-bookmark-icons: close Luciole first" >&2
+          exit 1
+        fi
+        exec ${bookmarkIconPython}/bin/python3 ${./set-bookmark-icons.py} ${lib.escapeShellArg (builtins.toJSON bookmarkIcons)}
+      '';
+    in
     {
       imports = [ inputs.luciole.homeModules.default ];
+
+      home.packages = [ setBookmarkIcons ];
+      home.activation.lucioleBookmarkIcons = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        ${setBookmarkIcons}/bin/luciole-bookmark-icons || true
+      '';
 
       xdg.dataFile."dbus-1/services/org.freedesktop.FileManager1.service".text = ''
         [D-BUS Service]
