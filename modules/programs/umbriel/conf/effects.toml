@@ -6,6 +6,7 @@ in_capture = true
 [effects.preset.prism]
 kind = "border"
 shader = "../effects/prism.glsl"
+palette = true
 padding = 34
 animated = false
 
