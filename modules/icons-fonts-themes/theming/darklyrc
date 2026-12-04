@@ -3,6 +3,6 @@
 TransparentDolphinView=false
 DolphinViewOpacity=80
 DolphinSidebarOpacity=80
-ToolBarOpacity=80
-MenuBarOpacity=80
+ToolBarOpacity=100
+MenuBarOpacity=100
 MenuOpacity=85

@@ -6,6 +6,9 @@
       config,
       ...
     }:
+    let
+      c = config.theme.palette;
+    in
     {
       qt = {
         enable = true;
@@ -48,5 +51,158 @@
       home.packages = [ pkgs.darkly ];
       # Darkly reads only the opacity values; the colors still come from qt6ct
       xdg.configFile."darklyrc".source = ./darklyrc;
+
+      # Darkly gives top toolbars and menu bars their own KDE header palette.
+      # Without kdeglobals it falls back to Breeze Light, which is the white bar
+      # in PrismLauncher. Generate it from the same palette as everything else.
+      xdg.configFile."kdeglobals".text = ''
+        [ColorEffects:Disabled]
+        Color=${c.onSurfaceVariant}
+        ColorAmount=0.5
+        ColorEffect=3
+        ContrastAmount=0
+        ContrastEffect=0
+        IntensityAmount=0
+        IntensityEffect=0
+
+        [ColorEffects:Inactive]
+        ChangeSelectionColor=true
+        Color=${c.surfaceVariant}
+        ColorAmount=0.025
+        ColorEffect=0
+        ContrastAmount=0.1
+        ContrastEffect=0
+        Enable=true
+        IntensityAmount=0
+        IntensityEffect=0
+
+        [Colors:Button]
+        BackgroundAlternate=${c.hover}
+        BackgroundNormal=${c.surfaceVariant}
+        DecorationFocus=${c.primary}
+        DecorationHover=${c.primary}
+        ForegroundActive=${c.onSurface}
+        ForegroundInactive=${c.onSurfaceVariant}
+        ForegroundLink=${c.primary}
+        ForegroundNegative=${c.error}
+        ForegroundNeutral=${c.tertiary}
+        ForegroundNormal=${c.onSurface}
+        ForegroundPositive=${c.tertiary}
+        ForegroundVisited=${c.primary}
+
+        [Colors:Complementary]
+        BackgroundAlternate=${c.surfaceVariant}
+        BackgroundNormal=${c.surface}
+        DecorationFocus=${c.primary}
+        DecorationHover=${c.primary}
+        ForegroundActive=${c.onSurface}
+        ForegroundInactive=${c.onSurfaceVariant}
+        ForegroundLink=${c.primary}
+        ForegroundNegative=${c.error}
+        ForegroundNeutral=${c.tertiary}
+        ForegroundNormal=${c.onSurface}
+        ForegroundPositive=${c.tertiary}
+        ForegroundVisited=${c.primary}
+
+        [Colors:Header]
+        BackgroundAlternate=${c.surfaceVariant}
+        BackgroundNormal=${c.surface}
+        DecorationFocus=${c.primary}
+        DecorationHover=${c.primary}
+        ForegroundActive=${c.onSurface}
+        ForegroundInactive=${c.onSurfaceVariant}
+        ForegroundLink=${c.primary}
+        ForegroundNegative=${c.error}
+        ForegroundNeutral=${c.tertiary}
+        ForegroundNormal=${c.onSurface}
+        ForegroundPositive=${c.tertiary}
+        ForegroundVisited=${c.primary}
+
+        [Colors:Header][Inactive]
+        BackgroundAlternate=${c.surface}
+        BackgroundNormal=${c.surfaceVariant}
+        DecorationFocus=${c.primary}
+        DecorationHover=${c.primary}
+        ForegroundActive=${c.onSurfaceVariant}
+        ForegroundInactive=${c.onSurfaceVariant}
+        ForegroundLink=${c.primary}
+        ForegroundNegative=${c.error}
+        ForegroundNeutral=${c.tertiary}
+        ForegroundNormal=${c.onSurfaceVariant}
+        ForegroundPositive=${c.tertiary}
+        ForegroundVisited=${c.primary}
+
+        [Colors:Selection]
+        BackgroundAlternate=${c.primary}
+        BackgroundNormal=${c.primary}
+        DecorationFocus=${c.onPrimary}
+        DecorationHover=${c.onPrimary}
+        ForegroundActive=${c.onPrimary}
+        ForegroundInactive=${c.onPrimary}
+        ForegroundLink=${c.onPrimary}
+        ForegroundNegative=${c.onPrimary}
+        ForegroundNeutral=${c.onPrimary}
+        ForegroundNormal=${c.onPrimary}
+        ForegroundPositive=${c.onPrimary}
+        ForegroundVisited=${c.onPrimary}
+
+        [Colors:Tooltip]
+        BackgroundAlternate=${c.surface}
+        BackgroundNormal=${c.surfaceVariant}
+        DecorationFocus=${c.primary}
+        DecorationHover=${c.primary}
+        ForegroundActive=${c.onSurface}
+        ForegroundInactive=${c.onSurfaceVariant}
+        ForegroundLink=${c.primary}
+        ForegroundNegative=${c.error}
+        ForegroundNeutral=${c.tertiary}
+        ForegroundNormal=${c.onSurface}
+        ForegroundPositive=${c.tertiary}
+        ForegroundVisited=${c.primary}
+
+        [Colors:View]
+        BackgroundAlternate=${c.surfaceVariant}
+        BackgroundNormal=${c.surface}
+        DecorationFocus=${c.primary}
+        DecorationHover=${c.primary}
+        ForegroundActive=${c.onSurface}
+        ForegroundInactive=${c.onSurfaceVariant}
+        ForegroundLink=${c.primary}
+        ForegroundNegative=${c.error}
+        ForegroundNeutral=${c.tertiary}
+        ForegroundNormal=${c.onSurface}
+        ForegroundPositive=${c.tertiary}
+        ForegroundVisited=${c.primary}
+
+        [Colors:Window]
+        BackgroundAlternate=${c.surfaceVariant}
+        BackgroundNormal=${c.surface}
+        DecorationFocus=${c.primary}
+        DecorationHover=${c.primary}
+        ForegroundActive=${c.onSurface}
+        ForegroundInactive=${c.onSurfaceVariant}
+        ForegroundLink=${c.primary}
+        ForegroundNegative=${c.error}
+        ForegroundNeutral=${c.tertiary}
+        ForegroundNormal=${c.onSurface}
+        ForegroundPositive=${c.tertiary}
+        ForegroundVisited=${c.primary}
+
+        [General]
+        ColorScheme=Noctalia
+        Name=Noctalia
+        shadeSortColumn=true
+
+        [KDE]
+        contrast=4
+
+        [WM]
+        activeBackground=${c.surface}
+        activeBlend=${c.onSurface}
+        activeForeground=${c.onSurface}
+        inactiveBackground=${c.surfaceVariant}
+        inactiveBlend=${c.onSurfaceVariant}
+        inactiveForeground=${c.onSurfaceVariant}
+      '';
     };
 }
