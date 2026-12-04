@@ -48,7 +48,7 @@
 "Mod+D" = "scratchpad-toggle equibop"
 "Mod+M" = "scratchpad-toggle spotify"
 
-"Mod+Shift+S" = "spawn sh ~/bias/modules/programs/umbriel/scripts/screenshot-region.sh"
+"Mod+Shift+S" = "spawn sh ~/.config/umbriel/scripts/screenshot-region.sh"
 "Mod+Shift+C" = "spawn hyprpicker -a"
 
 "Mod+V" = "spawn noctalia msg panel-toggle clipboard"
@@ -56,4 +56,4 @@
 "Ctrl+Mod+T" = "spawn sh -c 'killall -9 noctalia && sleep 1 && noctalia'"
 
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
-"Alt+V" = "spawn bash ~/bias/scripts/ihatedialogue.sh"
+"Alt+V" = "spawn ihatedialogue"

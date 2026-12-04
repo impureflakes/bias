@@ -98,4 +98,4 @@ hl.bind("CTRL + SUPER + T", hl.dsp.exec_cmd("killall -9 noctalia && sleep 1 && n
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(noctalia .. " panel-toggle launcher"))
 
 -- Scripts
-hl.bind("ALT + V", hl.dsp.exec_cmd("bash ~/bias/scripts/ihatedialogue.sh"))
+hl.bind("ALT + V", hl.dsp.exec_cmd("ihatedialogue"))

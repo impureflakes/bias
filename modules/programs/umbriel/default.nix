@@ -8,6 +8,15 @@
   };
 
   flake.homeModules.umbrielConfig = { pkgs, lib, config, ... }: {
+    home.packages = [
+      (pkgs.writeShellApplication {
+        name = "ihatedialogue";
+        runtimeInputs = [ pkgs.ydotool pkgs.gawk ];
+        bashOptions = [ ];
+        text = builtins.readFile ./scripts/ihatedialogue.sh;
+      })
+    ];
+
     xdg.configFile = {
       "umbriel/config.toml".source = ./config.toml;
       "umbriel/conf/general.toml".source = ./conf/general.toml;
