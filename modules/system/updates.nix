@@ -1,9 +1,10 @@
 { self, inputs, ... }: {
-  flake.nixosModules.updates = { pkgs, lib, ... }:
+  flake.nixosModules.updates = { pkgs, lib, config, ... }:
     let
       # Adapted from Afterlight's my-nix-setup (MIT); see LICENSE.
-      # nixos-rebuild follows /etc/nixos/flake.nix to the repo, so the scripts
-      # resolve the lockfile through the same link.
+      # The scripts resolve the lockfile through /etc/nixos/flake.nix, the same
+      # link nixos-rebuild uses. tmpfiles keeps it pointed at the checkout.
+      flakeDir = "${config.users.users.alice.home}/bias";
       findFlake = ''
         flake="$(dirname "$(readlink -f /etc/nixos/flake.nix)")"
         if [[ ! -f "$flake/flake.lock" ]]; then
@@ -98,6 +99,11 @@
         '';
       };
     in {
+      systemd.tmpfiles.rules = [
+        "d /etc/nixos 0755 root root -"
+        "L+ /etc/nixos/flake.nix - - - - ${flakeDir}/flake.nix"
+      ];
+
       environment.systemPackages = [ update rollback ];
     };
 }

@@ -12,7 +12,9 @@ It looks for newer versions, builds them, and installs them for the next boot. I
 fails on the way it restores `flake.lock` and changes nothing. It never updates the system you
 are currently using, so keep working and reboot when it suits you.
 
-`update` finds the flake through `/etc/nixos/flake.nix`. That link must point at this repo:
+`update` finds the flake through `/etc/nixos/flake.nix`. The system creates that link on
+activation, pointing at `~/bias/flake.nix`. If you need `update` before the next activation,
+create the link once by hand:
 
 ```
 sudo ln -s /home/alice/bias/flake.nix /etc/nixos/flake.nix
