@@ -5,8 +5,10 @@ vec4 border(vec2 uv) {
   vec4 native = umbriel_sample(uv);
   float d = max(umbriel_border_distance(uv), 0.0);
 
-  vec3 blue = umbriel_palette_count > 0 ? umbriel_palette_at(0.0).rgb : vec3(0.56, 0.80, 0.94);
-  vec3 pink = umbriel_palette_count > 0 ? umbriel_palette_at(1.0).rgb : vec3(0.96, 0.66, 0.75);
+  // The stripe colors are fixed here; the theme palette is a pastel reading
+  // and has no white to give the middle band.
+  vec3 blue = vec3(85.0, 205.0, 252.0) / 255.0;
+  vec3 pink = vec3(247.0, 168.0, 184.0) / 255.0;
   vec3 white = vec3(1.0);
 
   float y = umbriel_border_hole.y;
