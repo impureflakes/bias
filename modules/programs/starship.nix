@@ -5,7 +5,6 @@
   in {
     programs.starship = {
       enable = true;
-      enableFishIntegration = true;
       settings = {
         format = "[╭](dimmed white)[─](dimmed white)[ $username](bold #${primary})[ in](dimmed white) [$directory](white)$git_branch$git_status\n[╰─❯](dimmed white) ";
         username = {
