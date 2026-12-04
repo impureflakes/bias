@@ -30,7 +30,8 @@
 
       home.packages = [ setBookmarkIcons ];
       home.activation.lucioleBookmarkIcons = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        ${setBookmarkIcons}/bin/luciole-bookmark-icons || true
+        ${setBookmarkIcons}/bin/luciole-bookmark-icons || \
+          echo "luciole-bookmark-icons: skipped, close Luciole and run luciole-bookmark-icons" >&2
       '';
 
       xdg.dataFile."dbus-1/services/org.freedesktop.FileManager1.service".text = ''
