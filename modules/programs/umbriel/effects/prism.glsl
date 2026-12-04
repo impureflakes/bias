@@ -20,7 +20,7 @@ vec4 border(vec2 uv) {
   tint = mix(tint, pink, smoothstep(0.58, 0.62, t));
   tint = mix(tint, blue, smoothstep(0.78, 0.82, t));
 
-  float glow = exp(-d / 12.0) * 0.55;
+  float glow = exp(-d / 12.0) * 0.5;
   float a = clamp(max(native.a, glow), 0.0, 1.0);
   return native * (1.0 - a) + vec4(tint, 1.0) * a;
 }

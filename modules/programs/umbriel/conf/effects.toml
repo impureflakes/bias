@@ -11,7 +11,7 @@ animated = false
 
 [effects.preset.prism.light]
 spread = 40
-intensity = 0.8
+intensity = 0.72
 threshold = 0.5
 
 [effects.preset.fluid]
