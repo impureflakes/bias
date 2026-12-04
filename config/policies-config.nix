@@ -88,7 +88,7 @@ in {
     "privacy.resistFingerprinting.randomization.daily_reset.private.enabled" = true;
     "privacy.resistFingerprinting.block_mozAddonManager" = true;
     "privacy.spoof_english" = 1;
-    "privacy.firstparty.isolate" = true;
+    "privacy.firstparty.isolate" = false;
     "network.cookie.cookieBehavior" = 5;
     "dom.battery.enabled" = false;
     "gfx.webrender.all" = true;
