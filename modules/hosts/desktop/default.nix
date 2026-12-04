@@ -14,6 +14,7 @@
       self.nixosModules.defaultShell
       self.nixosModules.cups-printing
       self.nixosModules.pipewire
+      self.nixosModules.bluetooth
       self.nixosModules.networking
       self.nixosModules.time-locale
       self.nixosModules.boot

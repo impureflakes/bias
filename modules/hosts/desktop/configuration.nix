@@ -9,6 +9,7 @@
         "nix-command"
         "flakes"
       ];
+      auto-optimise-store = true;
       trusted-users = [
         "root"
         "alice"
@@ -27,6 +28,14 @@
         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       ];
     };
+
+    nix.gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 14d";
+    };
+
+    nix.optimise.automatic = true;
 
     nixpkgs.config = {
       # rocmSupport = true;
@@ -47,6 +56,8 @@
 
     security.polkit.enable = true;
     security.polkit.enablePkexecWrapper = true;
+
+    system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
     # DO NOT CHANGE THIS VALUE MANUALLY
     system.stateVersion = "26.11"; # Did you read the comment?

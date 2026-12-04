@@ -4,6 +4,7 @@
       fish.enable = true;
       zsh.enable = true;
       steam.enable = true;
+      gamemode.enable = true;
     };
 
     environment.systemPackages = with pkgs; [
@@ -21,6 +22,13 @@
       tree-sitter
       psmisc
       terminus_font
+      file
+      lsof
+      pciutils
+      usbutils
+      jq
+      bat
+      xdg-user-dirs
     ];
   };
 }
