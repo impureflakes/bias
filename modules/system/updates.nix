@@ -1,7 +1,7 @@
 { self, inputs, ... }: {
   flake.nixosModules.updates = { pkgs, lib, ... }:
     let
-      # Adapted from Afterlight's my-nix-setup (MIT); see updates.LICENSE.
+      # Adapted from Afterlight's my-nix-setup (MIT); see LICENSE.
       # nixos-rebuild follows /etc/nixos/flake.nix to the repo, so the scripts
       # resolve the lockfile through the same link.
       findFlake = ''

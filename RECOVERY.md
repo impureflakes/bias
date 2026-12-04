@@ -52,9 +52,3 @@ No desktop at all? Press `Ctrl+Alt+F3` for a text login, log in, run `rollback`,
 - There is no `known-good` tag yet: `rollback` restores the previous generation, but the next
   `update` still starts from the lockfile in the repo. Commit or revert that lockfile by hand
   if a bad update needs to stay out.
-
-## Attribution
-
-The `update` and `rollback` commands are adapted from Afterlight's `my-nix-setup`
-(https://github.com/Afterlight0338/my-nix-setup), MIT licensed. The copyright and license text
-are in `modules/system/updates.LICENSE`.
