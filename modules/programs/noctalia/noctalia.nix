@@ -57,8 +57,7 @@ in
 
           wallpaper = {
             enabled = true;
-            default.path = "\~/bias/wallpapers/illit2.jpeg";
-            directory = "\~/bias/wallpapers/";
+            directory = "~/Pictures/autowallpapers/";
             automation = {
               enabled = true;
               interval_seconds = 1200;
