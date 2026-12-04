@@ -1,9 +1,10 @@
 { self, inputs, ... }:
 {
   flake.homeModules.spicetify =
-    { pkgs, lib, ... }:
+    { pkgs, lib, config, ... }:
     let
       spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+      bare = color: lib.removePrefix "#" color;
     in
     {
       imports = [ inputs.spicetify-nix.homeManagerModules.spicetify ];
@@ -13,24 +14,24 @@
         theme = spicePkgs.themes.catppuccin;
         colorScheme = "custom";
         customColorScheme = {
-          text = "e8ecf4";
+          text = bare config.theme.palette.onSurface;
           subtext = "9aa6bd";
-          main = "121316";
-          main-elevated = "1a1c21";
-          highlight = "26292f";
-          highlight-elevated = "34383f";
-          sidebar = "121316";
-          player = "121316";
-          card = "1a1c21";
-          shadow = "0a0b0d";
-          selected-row = "a8c0ee";
-          button = "a8c0ee";
-          button-active = "7fbf9b";
-          button-disabled = "34383f";
-          tab-active = "26292f";
-          notification = "1a1c21";
-          notification-error = "e2556e";
-          equalizer = "a8c0ee";
+          main = bare config.theme.palette.surface;
+          main-elevated = bare config.theme.palette.surfaceVariant;
+          highlight = bare config.theme.palette.hover;
+          highlight-elevated = bare config.theme.palette.outline;
+          sidebar = bare config.theme.palette.surface;
+          player = bare config.theme.palette.surface;
+          card = bare config.theme.palette.surfaceVariant;
+          shadow = bare config.theme.palette.shadow;
+          selected-row = bare config.theme.palette.primary;
+          button = bare config.theme.palette.primary;
+          button-active = bare config.theme.palette.secondary;
+          button-disabled = bare config.theme.palette.outline;
+          tab-active = bare config.theme.palette.hover;
+          notification = bare config.theme.palette.surfaceVariant;
+          notification-error = bare config.theme.palette.error;
+          equalizer = bare config.theme.palette.primary;
           misc = "9aa6bd";
         };
         enabledExtensions = with spicePkgs.extensions; [

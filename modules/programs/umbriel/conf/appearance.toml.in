@@ -1,24 +1,24 @@
 [colors]
-background = "#121316"
-text_primary = "#e8ecf4"
-text_muted = "#a6b1c6"
-accent_primary = "#a8c0ee"
-accent_secondary = "#7fbf9b"
-warning = "#d9b96a"
-error = "#e2556e"
-insert_hint = "#a8c0ee80"
-backdrop = "#0a0b0d"
+background = "@surface@"
+text_primary = "@onSurface@"
+text_muted = "@onSurfaceVariant@"
+accent_primary = "@primary@"
+accent_secondary = "@secondary@"
+warning = "@tertiary@"
+error = "@error@"
+insert_hint = "@primary@80"
+backdrop = "@shadow@"
 shadow = "#0000004d"
 
 [colors.border]
-focused = "#a8c0ee"
-unfocused = "#34383f"
-outer = "#121316"
+focused = "@primary@"
+unfocused = "@outline@"
+outer = "@surface@"
 
 [colors.overview]
-background_tint = "#0a0b0d66"
+background_tint = "@shadow@66"
 workspace_background = "#00000044"
-badge = "#a8c0ee"
+badge = "@primary@"
 
 [appearance]
 prefer_no_csd = true

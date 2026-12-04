@@ -1,5 +1,5 @@
 { self, inputs, ... }: {
-  flake.homeModules.neovimTheme = { pkgs, lib, ... }: {
+  flake.homeModules.neovimTheme = { pkgs, lib, config, ... }: {
     programs.nvf.settings.vim = {
       theme.enable = false;
       extraPlugins = {
@@ -23,22 +23,22 @@
                 },
                 palette = {
                     main = {
-                        base = "#121316",
-                        surface = "#1a1c21",
-                        overlay = "#26292f",
-                        muted = "#a6b1c6",
-                        rose_bright = "#e8ecf4",
-                        subtle = "#a6b1c6",
-                        text = "#e8ecf4",
-                        love = "#e2556e",
-                        gold = "#7fbf9b",
-                        rose = "#a8c0ee",
-                        pine = "#7fbf9b",
-                        foam = "#a8c0ee",
-                        iris = "#a8c0ee",
-                        highlight_low = "#1a1c21",
-                        highlight_med = "#26292f",
-                        highlight_high = "#34383f",
+                        base = "${config.theme.palette.surface}",
+                        surface = "${config.theme.palette.surfaceVariant}",
+                        overlay = "${config.theme.palette.hover}",
+                        muted = "${config.theme.palette.onSurfaceVariant}",
+                        rose_bright = "${config.theme.palette.onSurface}",
+                        subtle = "${config.theme.palette.onSurfaceVariant}",
+                        text = "${config.theme.palette.onSurface}",
+                        love = "${config.theme.palette.error}",
+                        gold = "${config.theme.palette.secondary}",
+                        rose = "${config.theme.palette.primary}",
+                        pine = "${config.theme.palette.secondary}",
+                        foam = "${config.theme.palette.primary}",
+                        iris = "${config.theme.palette.primary}",
+                        highlight_low = "${config.theme.palette.surfaceVariant}",
+                        highlight_med = "${config.theme.palette.hover}",
+                        highlight_high = "${config.theme.palette.outline}",
                     },
                 },
                 highlight_groups = {
@@ -47,7 +47,7 @@
                     CursorLine = { bg = "highlight_low" },
                     CursorLineNr = { fg = "rose_bright", bold = true },
                     LineNr = { fg = "muted" },
-                    Visual = { fg = "#121316", bg = "#a8c0ee" },
+                    Visual = { fg = "${config.theme.palette.surface}", bg = "${config.theme.palette.primary}" },
                     Search = { fg = "base", bg = "gold" },
                     IncSearch = { fg = "base", bg = "rose" },
                     MatchParen = { fg = "pine", bold = true },

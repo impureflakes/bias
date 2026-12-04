@@ -1,9 +1,9 @@
 { self, inputs, ... }: {
-  flake.homeModules.zsh = { pkgs, lib, ... }: {
+  flake.homeModules.zsh = { pkgs, lib, config, ... }: {
     programs.zsh = {
       enable = true;
       autosuggestion.enable = true;
-      autosuggestion.highlight = "fg=#a6b1c6";
+      autosuggestion.highlight = "fg=${config.theme.palette.onSurfaceVariant}";
       syntaxHighlighting.enable = true;
       enableCompletion = true;
       history = {

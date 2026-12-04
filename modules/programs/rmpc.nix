@@ -1,5 +1,5 @@
 { self, inputs, ... }: {
-  flake.homeModules.rmpc = { pkgs, lib, ... }: {
+  flake.homeModules.rmpc = { pkgs, lib, config, ... }: {
     programs.rmpc = {
       enable = true;
       config = ''
@@ -157,16 +157,16 @@
           format_tag_separator: " | ",
           browser_column_widths: [20, 38, 42],
           background_color: None,
-          text_color: "#e8ecf4",
+          text_color: "${config.theme.palette.onSurface}",
           header_background_color: None,
           modal_background_color: None,
           modal_backdrop: false,
-          preview_label_style: (fg: "#a8c0ee"),
-          preview_metadata_group_style: (fg: "#a8c0ee", modifiers: "Bold"),
-          highlighted_item_style: (fg: "#a8c0ee", modifiers: "Bold"),
-          current_item_style: (fg: "#121316", bg: "#a8c0ee", modifiers: "Bold"),
-          borders_style: (fg: "#e8ecf4"),
-          highlight_border_style: (fg: "#a8c0ee"),
+          preview_label_style: (fg: "${config.theme.palette.primary}"),
+          preview_metadata_group_style: (fg: "${config.theme.palette.primary}", modifiers: "Bold"),
+          highlighted_item_style: (fg: "${config.theme.palette.primary}", modifiers: "Bold"),
+          current_item_style: (fg: "${config.theme.palette.surface}", bg: "${config.theme.palette.primary}", modifiers: "Bold"),
+          borders_style: (fg: "${config.theme.palette.onSurface}"),
+          highlight_border_style: (fg: "${config.theme.palette.primary}"),
           symbols: (
               song: "S",
               dir: "D",
@@ -178,28 +178,28 @@
               playlist_style: None,
           ),
           level_styles: (
-              info: (fg: "#7fbf9b", bg: "#121316"),
-              warn: (fg: "#a8c0ee", bg: "#121316"),
-              error: (fg: "#e2556e", bg: "#121316"),
-              debug: (fg: "#7fbf9b", bg: "#121316"),
-              trace: (fg: "#e8ecf4", bg: "#121316"),
+              info: (fg: "${config.theme.palette.secondary}", bg: "${config.theme.palette.surface}"),
+              warn: (fg: "${config.theme.palette.primary}", bg: "${config.theme.palette.surface}"),
+              error: (fg: "${config.theme.palette.error}", bg: "${config.theme.palette.surface}"),
+              debug: (fg: "${config.theme.palette.secondary}", bg: "${config.theme.palette.surface}"),
+              trace: (fg: "${config.theme.palette.onSurface}", bg: "${config.theme.palette.surface}"),
           ),
           progress_bar: (
               symbols: ["█", "█", "█", " ", "█"],
               track_style: None,
-              elapsed_style: (fg: "#a8c0ee"),
-              thumb_style: (fg: "#a8c0ee"),
+              elapsed_style: (fg: "${config.theme.palette.primary}"),
+              thumb_style: (fg: "${config.theme.palette.primary}"),
               use_track_when_empty: true,
           ),
           scrollbar: (
               symbols: ["│", "█", "▲", "▼"],
               track_style: (),
               ends_style: (),
-              thumb_style: (fg: "#e8ecf4"),
+              thumb_style: (fg: "${config.theme.palette.onSurface}"),
           ),
           tab_bar: (
-              active_style: (fg: "#121316", bg: "#a8c0ee", modifiers: "Bold"),
-              inactive_style: (fg: "#e8ecf4"),
+              active_style: (fg: "${config.theme.palette.surface}", bg: "${config.theme.palette.primary}", modifiers: "Bold"),
+              inactive_style: (fg: "${config.theme.palette.onSurface}"),
           ),
           lyrics: (
               timestamp: false
@@ -236,8 +236,8 @@
                   width: "35%",
               ),
               (
-                  prop: (kind: Property(Album), style: (fg: "#e8ecf4"),
-                      default: (kind: Text("Unknown Album"), style: (fg: "#e8ecf4"))
+                  prop: (kind: Property(Album), style: (fg: "${config.theme.palette.onSurface}"),
+                      default: (kind: Text("Unknown Album"), style: (fg: "${config.theme.palette.onSurface}"))
                   ),
                   label_prop: (kind: Text("Album")),
                   width: "30%",
@@ -317,9 +317,9 @@
           components: {
               "state": Pane(Property(
                   content: [
-                      (kind: Text("["), style: (fg: "#a8c0ee", modifiers: "Bold")),
-                      (kind: Property(Status(StateV2( ))), style: (fg: "#a8c0ee", modifiers: "Bold")),
-                      (kind: Text("]"), style: (fg: "#a8c0ee", modifiers: "Bold")),
+                      (kind: Text("["), style: (fg: "${config.theme.palette.primary}", modifiers: "Bold")),
+                      (kind: Property(Status(StateV2( ))), style: (fg: "${config.theme.palette.primary}", modifiers: "Bold")),
+                      (kind: Text("]"), style: (fg: "${config.theme.palette.primary}", modifiers: "Bold")),
                   ], align: Left,
               )),
               "title": Pane(Property(
@@ -333,8 +333,8 @@
                   panes: [
                       (size: "1", pane: Pane(Property(content: [(kind: Text(""))]))),
                       (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (filled: "─", thumb: "●", track: "─"))))),
-                      (size: "3", pane: Pane(Property(content: [(kind: Property(Status(Volume)), style: (fg: "#e8ecf4"))], align: Right))),
-                      (size: "2", pane: Pane(Property(content: [(kind: Text("%"), style: (fg: "#e8ecf4"))]))),
+                      (size: "3", pane: Pane(Property(content: [(kind: Property(Status(Volume)), style: (fg: "${config.theme.palette.onSurface}"))], align: Right))),
+                      (size: "2", pane: Pane(Property(content: [(kind: Text("%"), style: (fg: "${config.theme.palette.onSurface}"))]))),
                   ]
               ),
               "elapsed_and_bitrate": Pane(Property(
@@ -352,8 +352,8 @@
               )),
               "artist_and_album": Pane(Property(
                   content: [
-                      (kind: Property(Song(Artist)), style: (fg: "#a8c0ee", modifiers: "Bold"),
-                          default: (kind: Text("Unknown"), style: (fg: "#a8c0ee", modifiers: "Bold"))),
+                      (kind: Property(Song(Artist)), style: (fg: "${config.theme.palette.primary}", modifiers: "Bold"),
+                          default: (kind: Text("Unknown"), style: (fg: "${config.theme.palette.primary}", modifiers: "Bold"))),
                       (kind: Text(" - ")),
                       (kind: Property(Song(Album)), default: (kind: Text("Unknown Album"))),
                   ], align: Center, scroll_speed: 1
@@ -367,41 +367,41 @@
                       ),
                       (
                           size: "100%",
-                          pane: Pane(Property(content: [(kind: Property(Status(InputBuffer())), style: (fg: "#e8ecf4"), align: Left)]))
+                          pane: Pane(Property(content: [(kind: Property(Status(InputBuffer())), style: (fg: "${config.theme.palette.onSurface}"), align: Left)]))
                       ),
                       (
                           size: "6",
                           pane: Pane(Property(content: [
-                              (kind: Text("["), style: (fg: "#e8ecf4", modifiers: "Bold")),
+                              (kind: Text("["), style: (fg: "${config.theme.palette.onSurface}", modifiers: "Bold")),
                               (kind: Property(Status(RepeatV2(
                                   on_label: "z",
                                   off_label: "z",
-                                  on_style: (fg: "#a8c0ee", modifiers: "Bold"),
-                                  off_style: (fg: "#e8ecf4", modifiers: "Dim"),
+                                  on_style: (fg: "${config.theme.palette.primary}", modifiers: "Bold"),
+                                  off_style: (fg: "${config.theme.palette.onSurface}", modifiers: "Dim"),
                               )))),
                               (kind: Property(Status(RandomV2(
                                   on_label: "x",
                                   off_label: "x",
-                                  on_style: (fg: "#a8c0ee", modifiers: "Bold"),
-                                  off_style: (fg: "#e8ecf4", modifiers: "Dim"),
+                                  on_style: (fg: "${config.theme.palette.primary}", modifiers: "Bold"),
+                                  off_style: (fg: "${config.theme.palette.onSurface}", modifiers: "Dim"),
                               )))),
                               (kind: Property(Status(ConsumeV2(
                                   on_label: "c",
                                   off_label: "c",
                                   oneshot_label: "c",
-                                  on_style: (fg: "#a8c0ee", modifiers: "Bold"),
-                                  off_style: (fg: "#e8ecf4", modifiers: "Dim"),
-                                  oneshot_style: (fg: "#e2556e", modifiers: "Dim"),
+                                  on_style: (fg: "${config.theme.palette.primary}", modifiers: "Bold"),
+                                  off_style: (fg: "${config.theme.palette.onSurface}", modifiers: "Dim"),
+                                  oneshot_style: (fg: "${config.theme.palette.error}", modifiers: "Dim"),
                               )))),
                               (kind: Property(Status(SingleV2(
                                   on_label: "v",
                                   off_label: "v",
                                   oneshot_label: "v",
-                                  on_style: (fg: "#a8c0ee", modifiers: "Bold"),
-                                  off_style: (fg: "#e8ecf4", modifiers: "Dim"),
-                                  oneshot_style: (fg: "#e2556e", modifiers: "Bold"),
+                                  on_style: (fg: "${config.theme.palette.primary}", modifiers: "Bold"),
+                                  off_style: (fg: "${config.theme.palette.onSurface}", modifiers: "Dim"),
+                                  oneshot_style: (fg: "${config.theme.palette.error}", modifiers: "Bold"),
                               )))),
-                              (kind: Text("]"), style: (fg: "#e8ecf4", modifiers: "Bold")),
+                              (kind: Text("]"), style: (fg: "${config.theme.palette.onSurface}", modifiers: "Bold")),
                               ],
                               align: Right
                           ))
@@ -411,8 +411,8 @@
               "input_mode": Pane(Property(
                   content: [
                       (kind: Transform(Replace(content: (kind: Property(Status(InputMode()))), replacements: [
-                          (match: "Normal", replace: (kind: Text(" NORMAL "), style: (fg: "#121316", bg: "#e8ecf4"))),
-                          (match: "Insert", replace: (kind: Text(" INSERT "), style: (fg: "#121316", bg: "#a8c0ee"))),
+                          (match: "Normal", replace: (kind: Text(" NORMAL "), style: (fg: "${config.theme.palette.surface}", bg: "${config.theme.palette.onSurface}"))),
+                          (match: "Insert", replace: (kind: Text(" INSERT "), style: (fg: "${config.theme.palette.surface}", bg: "${config.theme.palette.primary}"))),
                       ])))
                   ], align: Center
               )),

@@ -6,11 +6,11 @@
       lib,
       ...
     }:
-    let
-      palette = (builtins.fromJSON (builtins.readFile ../../programs/noctalia/bluehour.json)).dark;
-    in
     {
-      imports = [ self.nixosModules.setFonts ];
+      imports = [
+        self.nixosModules.setFonts
+        self.nixosModules.palette
+      ];
 
       # Make Umbriel's session entry visible to greeters that discover
       # sessions through XDG_DATA_DIRS.
@@ -31,22 +31,22 @@
             font_family = config.theme.font.uiFontMedium;
 
             palette = {
-              primary = palette.mPrimary;
-              on_primary = palette.mOnPrimary;
-              secondary = palette.mSecondary;
-              on_secondary = palette.mOnSecondary;
-              tertiary = palette.mTertiary;
-              on_tertiary = palette.mOnTertiary;
-              error = palette.mError;
-              on_error = palette.mOnError;
-              surface = palette.mSurface;
-              on_surface = palette.mOnSurface;
-              surface_variant = palette.mSurfaceVariant;
-              on_surface_variant = palette.mOnSurfaceVariant;
-              outline = palette.mOutline;
-              shadow = palette.mShadow;
-              hover = palette.mHover;
-              on_hover = palette.mOnHover;
+              primary = config.theme.palette.primary;
+              on_primary = config.theme.palette.onPrimary;
+              secondary = config.theme.palette.secondary;
+              on_secondary = config.theme.palette.onSecondary;
+              tertiary = config.theme.palette.tertiary;
+              on_tertiary = config.theme.palette.onTertiary;
+              error = config.theme.palette.error;
+              on_error = config.theme.palette.onError;
+              surface = config.theme.palette.surface;
+              on_surface = config.theme.palette.onSurface;
+              surface_variant = config.theme.palette.surfaceVariant;
+              on_surface_variant = config.theme.palette.onSurfaceVariant;
+              outline = config.theme.palette.outline;
+              shadow = config.theme.palette.shadow;
+              hover = config.theme.palette.hover;
+              on_hover = config.theme.palette.onHover;
             };
           };
         };

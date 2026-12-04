@@ -13,8 +13,8 @@
           discordBranch = "stable";
           minimizeToTray = true;
           arRPC = true;
-          splashColor = "#a8c0ee";
-          splashBackground = "#121316";
+          splashColor = config.theme.palette.primary;
+          splashBackground = config.theme.palette.surface;
           audio = {
             ignoreVirtual = true;
             granularSelect = false;

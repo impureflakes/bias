@@ -14,6 +14,12 @@ in
       imports = [ inputs.noctalia.homeModules.default ];
       programs.noctalia = {
         enable = true;
+        customPalettes = {
+          bluehour = builtins.fromJSON (builtins.readFile ../../icons-fonts-themes/bluehour.json);
+          yunah = builtins.fromJSON (builtins.readFile ./yunah.json);
+          ls = builtins.fromJSON (builtins.readFile ./ls.json);
+          meow = builtins.fromJSON (builtins.readFile ./meow.json);
+        };
         settings = {
 
           plugins = {

@@ -1,6 +1,9 @@
 { self, inputs, ... }:
 {
-  flake.homeModules.fastfetch = { pkgs, lib, ... }: {
+  flake.homeModules.fastfetch = { pkgs, lib, config, ... }:
+  let
+    hex = color: lib.toUpper (lib.removePrefix "#" color);
+  in {
     programs.fastfetch = {
       enable = true;
       settings = {
@@ -24,69 +27,69 @@
           "break"
           {
             type = "custom";
-            format = "{##A6B1C6}╭─ {##A8C0EE}⋆｡°✩ system";
+            format = "{##${hex config.theme.palette.onSurfaceVariant}}╭─ {##${hex config.theme.palette.primary}}⋆｡°✩ system";
           }
           {
             type = "os";
-            key = "{##A6B1C6}│  {##A8C0EE}  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.primary}}  {#}";
           }
           {
             type = "kernel";
-            key = "{##A6B1C6}│  {##A8C0EE}  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.primary}}  {#}";
           }
           {
             type = "packages";
-            key = "{##A6B1C6}│  {##A8C0EE}󰏖  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.primary}}󰏖  {#}";
             format = "{nix-all} nix, {flatpak-all} flatpak";
           }
           {
             type = "wm";
-            key = "{##A6B1C6}│  {##A8C0EE}󰨇  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.primary}}󰨇  {#}";
           }
           {
             type = "terminal";
-            key = "{##A6B1C6}│  {##A8C0EE}  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.primary}}  {#}";
           }
           {
             type = "shell";
-            key = "{##A6B1C6}│  {##A8C0EE}  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.primary}}  {#}";
           }
           {
             type = "localip";
-            key = "{##A6B1C6}│  {##A8C0EE}󰌗  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.primary}}󰌗  {#}";
           }
           {
             type = "custom";
-            format = "{##A6B1C6}╰─";
+            format = "{##${hex config.theme.palette.onSurfaceVariant}}╰─";
           }
           "break"
           {
             type = "custom";
-            format = "{##A6B1C6}╭─ {##7FBF9B}⋆｡°✩ hardware";
+            format = "{##${hex config.theme.palette.onSurfaceVariant}}╭─ {##${hex config.theme.palette.secondary}}⋆｡°✩ hardware";
           }
           {
             type = "host";
-            key = "{##A6B1C6}│  {##7FBF9B}  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.secondary}}  {#}";
           }
           {
             type = "gpu";
-            key = "{##A6B1C6}│  {##7FBF9B}  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.secondary}}  {#}";
           }
           {
             type = "display";
-            key = "{##A6B1C6}│  {##7FBF9B}󰍹  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.secondary}}󰍹  {#}";
           }
           {
             type = "memory";
-            key = "{##A6B1C6}│  {##7FBF9B}  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.secondary}}  {#}";
           }
           {
             type = "disk";
-            key = "{##A6B1C6}│  {##7FBF9B}󱛟  {#}";
+            key = "{##${hex config.theme.palette.onSurfaceVariant}}│  {##${hex config.theme.palette.secondary}}󱛟  {#}";
           }
           {
             type = "custom";
-            format = "{##A6B1C6}╰─";
+            format = "{##${hex config.theme.palette.onSurfaceVariant}}╰─";
           }
           "break"
         ];

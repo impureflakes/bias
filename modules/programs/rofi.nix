@@ -39,14 +39,14 @@
 
           theme = {
             "*" = {
-              bg0 = mkLiteral "#121316";
-              bg1 = mkLiteral "#121316";
-              bg2 = mkLiteral "#1a1c21";
-              fg0 = mkLiteral "#e8ecf4";
-              fg1 = mkLiteral "#a6b1c6";
-              blue = mkLiteral "#7fbf9b";
-              white = mkLiteral "#e8ecf4";
-              pink = mkLiteral "#a8c0ee";
+              bg0 = mkLiteral config.theme.palette.surface;
+              bg1 = mkLiteral config.theme.palette.surface;
+              bg2 = mkLiteral config.theme.palette.surfaceVariant;
+              fg0 = mkLiteral config.theme.palette.onSurface;
+              fg1 = mkLiteral config.theme.palette.onSurfaceVariant;
+              blue = mkLiteral config.theme.palette.secondary;
+              white = mkLiteral config.theme.palette.onSurface;
+              pink = mkLiteral config.theme.palette.primary;
 
               background-color = mkLiteral "transparent";
               text-color = mkLiteral "@fg0";
@@ -63,7 +63,7 @@
               padding = mkLiteral "0px";
               background-color = mkLiteral "@bg0";
               border = mkLiteral "0px 0px 0px 8px";
-              border-color = mkLiteral "linear-gradient(180deg, #7fbf9b, #a8c0ee, #e8ecf4, #a8c0ee, #7fbf9b)";
+              border-color = mkLiteral "linear-gradient(180deg, ${config.theme.palette.secondary}, ${config.theme.palette.primary}, ${config.theme.palette.onSurface}, ${config.theme.palette.primary}, ${config.theme.palette.secondary})";
             };
 
             "mainbox" = {
