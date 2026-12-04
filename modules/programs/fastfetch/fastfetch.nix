@@ -10,7 +10,7 @@
         "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
         logo = {
           type = "auto";
-          source = "~/bias/modules/programs/fastfetch/assets/yunah.webp";
+          source = "${./assets/yunah.webp}";
           height = 20;
           width = 30;
           padding = {
