@@ -14,7 +14,7 @@
             color_scheme_path = "$HOME/.config/qt6ct/colors/noctalia.conf";
             custom_palette = true;
             standard_dialogs = "xdgdesktopportal";
-            style = "Fusion";
+            style = "Darkly";
           };
           Fonts = {
             fixed = "\"${config.theme.font.monoFont},16,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0\"";
@@ -44,5 +44,9 @@
           };
         };
       };
+
+      home.packages = [ pkgs.darkly ];
+      # Darkly reads only the opacity values; the colors still come from qt6ct
+      xdg.configFile."darklyrc".source = ./darklyrc;
     };
 }
