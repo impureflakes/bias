@@ -14,6 +14,6 @@ sensitivity = -0.7
 follows_mouse = "sloppy"
 
 [input.cursor]
-theme = "Remus-White"
+theme = "Trans-Flag"
 size = 32
 follows_focus = true

@@ -1,12 +1,24 @@
 const float kLife = 0.3;
-const float kMaxWidth = 7.0;
+const float kHalfWidth = 10.0;
+const float kSteps = 6.0;
 
-vec3 trailTint(float life) {
-  vec4 tint = umbriel_palette_count > 0 ? umbriel_palette_at(0.0) : vec4(0.66, 0.75, 0.93, 1.0);
-  return mix(tint.rgb, vec3(1.0), smoothstep(0.72, 1.0, life) * 0.3);
+vec3 flagBand(float v) {
+  vec3 colour = vec3(0.357, 0.808, 0.980);
+  colour = mix(colour, vec3(0.961, 0.663, 0.722), smoothstep(0.2 - 0.025, 0.2 + 0.025, v));
+  colour = mix(colour, vec3(1.0), smoothstep(0.4 - 0.025, 0.4 + 0.025, v));
+  colour = mix(colour, vec3(0.961, 0.663, 0.722), smoothstep(0.6 - 0.025, 0.6 + 0.025, v));
+  colour = mix(colour, vec3(0.357, 0.808, 0.980), smoothstep(0.8 - 0.025, 0.8 + 0.025, v));
+  return colour;
 }
 
-void trailSegment(vec2 uv, vec4 p0, vec4 p1, vec4 p2, vec4 p3, inout float coverage, inout vec3 colour) {
+// Blend every contributing part of the curve, so a crossing does not split the ribbon.
+void trailSegment(
+    vec2 uv, vec4 p0, vec4 p1, vec4 p2, vec4 p3, inout vec3 colourSum, inout float weightSum,
+    inout float coverage
+) {
+  if (p2.z > kLife) {
+    return;
+  }
   vec2 here = uv * umbriel_size;
   vec2 a = p1.xy * umbriel_size;
   vec2 b = p2.xy * umbriel_size;
@@ -20,12 +32,12 @@ void trailSegment(vec2 uv, vec4 p0, vec4 p1, vec4 p2, vec4 p3, inout float cover
   float bulge = (4.0 / 27.0) * (length(m0 - chord) + length(m1 - chord));
   vec2 offset = here - a;
   float t = clamp(dot(offset, chord) / max(dot(chord, chord), 0.001), 0.0, 1.0);
-  if (length(offset - chord * t) > bulge + 3.0 * kMaxWidth) {
+  if (length(offset - chord * t) > bulge + 3.0 * kHalfWidth + 8.0) {
     return;
   }
   vec2 previous = a;
   for (int j = 1; j <= 6; ++j) {
-    float s = float(j) / 6.0;
+    float s = float(j) / kSteps;
     float s2 = s * s;
     float s3 = s2 * s;
     vec2 point =
@@ -33,22 +45,35 @@ void trailSegment(vec2 uv, vec4 p0, vec4 p1, vec4 p2, vec4 p3, inout float cover
     vec2 piece = point - previous;
     vec2 rel = here - previous;
     float u = clamp(dot(rel, piece) / max(dot(piece, piece), 0.001), 0.0, 1.0);
-    float life = clamp(1.0 - mix(p1.z, p2.z, (float(j) - 1.0 + u) / 6.0) / kLife, 0.0, 1.0);
-    float d = length(rel - piece * u);
-    float width = mix(0.2, kMaxWidth, pow(life, 0.9));
-    float glow = exp(-d * d / (width * width)) * life * life;
-    if (glow > coverage) {
-      coverage = glow;
-      colour = trailTint(life);
+    vec2 closest = previous + piece * u;
+    float d = length(here - closest);
+    if (d > kHalfWidth + 2.0) {
+      previous = point;
+      continue;
     }
+    float pieceLength = length(piece);
+    vec2 normal = pieceLength > 0.001 ? vec2(-piece.y, piece.x) / pieceLength : vec2(0.0, 1.0);
+    float side = dot(here - closest, normal);
+    float life = clamp(1.0 - mix(p1.z, p2.z, (float(j) - 1.0 + u) / kSteps) / kLife, 0.0, 1.0);
+    float edge = 1.0 - smoothstep(kHalfWidth - 3.0, kHalfWidth + 2.0, d);
+    float weight = edge * pow(life, 1.5);
+    if (weight <= 0.0) {
+      previous = point;
+      continue;
+    }
+    float band = clamp((side + kHalfWidth) / (2.0 * kHalfWidth), 0.0, 0.999);
+    colourSum += flagBand(band) * weight;
+    weightSum += weight;
+    coverage = max(coverage, weight);
     previous = point;
   }
 }
 
 vec4 cursor(vec2 uv) {
   vec4 background = umbriel_sample(uv);
+  vec3 colourSum = vec3(0.0);
+  float weightSum = 0.0;
   float coverage = 0.0;
-  vec3 colour = vec3(0.0);
   vec4 p0 = vec4(0.0);
   vec4 p1 = p0;
   vec4 p2 = p0;
@@ -66,12 +91,15 @@ vec4 cursor(vec2 uv) {
       p2 = p3;
       p3 = next;
       if (k >= 2) {
-        trailSegment(uv, p0, p1, p2, p3, coverage, colour);
+        trailSegment(uv, p0, p1, p2, p3, colourSum, weightSum, coverage);
       }
     }
   }
   if (umbriel_pointer_count >= 2) {
-    trailSegment(uv, p1, p2, p3, p3, coverage, colour);
+    trailSegment(uv, p1, p2, p3, p3, colourSum, weightSum, coverage);
   }
-  return mix(background, vec4(colour, 1.0), coverage * 0.5);
+  if (weightSum <= 0.0) {
+    return background;
+  }
+  return mix(background, vec4(colourSum / weightSum, 1.0), coverage * 0.65);
 }

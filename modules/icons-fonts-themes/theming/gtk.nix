@@ -66,7 +66,7 @@
           size = 16;
         };
         cursorTheme = {
-          name = "Remus-White";
+          name = "Trans-Flag";
           size = 32;
         };
         gtk2.extraConfig = ''
