@@ -7,13 +7,13 @@ in_capture = true
 kind = "border"
 shader = "../effects/prism.glsl"
 palette = true
-padding = 28
+padding = 34
 animated = false
 
 [effects.preset.prism.light]
-spread = 30
-intensity = 0.5
-threshold = 0.55
+spread = 40
+intensity = 0.8
+threshold = 0.5
 
 [effects.preset.fluid]
 kind = "animation"
