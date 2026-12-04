@@ -44,21 +44,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # hyprland = {
-    #   url = "github:hyprwm/Hyprland?ref=v0.56.2";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # hy3 = {
-    #   url = "github:outfoxxed/hy3?ref=hl0.55.0";
-    #   inputs.hyprland.follows = "hyprland";
-    # };
-
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
