@@ -1,8 +1,8 @@
 { self, inputs, ... }:
 let
-  dark = (builtins.fromJSON (builtins.readFile ./bluehour.json)).dark;
+  dark = (builtins.fromJSON (builtins.readFile ./rosehour.json)).dark;
 
-  # bluehour.json is the source of truth; these are just readable names for
+  # rosehour.json is the source of truth; these are just readable names for
   # the Material tokens apps consume.
   values = {
     primary = dark.mPrimary;

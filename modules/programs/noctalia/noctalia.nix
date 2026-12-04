@@ -16,6 +16,7 @@ in
         enable = true;
         customPalettes = {
           bluehour = builtins.fromJSON (builtins.readFile ../../icons-fonts-themes/bluehour.json);
+          rosehour = builtins.fromJSON (builtins.readFile ../../icons-fonts-themes/rosehour.json);
           yunah = builtins.fromJSON (builtins.readFile ./yunah.json);
           ls = builtins.fromJSON (builtins.readFile ./ls.json);
           meow = builtins.fromJSON (builtins.readFile ./meow.json);
@@ -39,7 +40,7 @@ in
             mode = "dark";
             pure_black_dark = true;
             source = "custom";
-            custom_palette = "bluehour";
+            custom_palette = "rosehour";
             community_palette = "Vesper";
             builtin = "Kanagawa";
             templates = {
