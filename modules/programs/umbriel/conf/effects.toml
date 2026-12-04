@@ -1,6 +1,19 @@
 [effects]
+border = "prism"
 cursor = "cursor_trail"
 in_capture = true
+
+[effects.preset.prism]
+kind = "border"
+shader = "../effects/prism.glsl"
+palette = true
+padding = 28
+animated = false
+
+[effects.preset.prism.light]
+spread = 30
+intensity = 0.5
+threshold = 0.55
 
 [effects.preset.fluid]
 kind = "animation"

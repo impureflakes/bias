@@ -43,6 +43,7 @@
       "umbriel/conf/keybinds.toml".source = ./conf/keybinds.toml;
       "umbriel/effects/fluid.glsl".source = ./effects/fluid.glsl;
       "umbriel/effects/cursor-trail.glsl".source = ./effects/cursor-trail.glsl;
+      "umbriel/effects/prism.glsl".source = ./effects/prism.glsl;
       "umbriel/scripts/spotify.sh".source = ./scripts/spotify.sh;
       "umbriel/scripts/screenshot-region.sh".source = ./scripts/screenshot-region.sh;
     };

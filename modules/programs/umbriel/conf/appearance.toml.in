@@ -40,6 +40,6 @@ saturation = 1.22
 
 [appearance.shadow]
 enabled = true
-softness = 18
+softness = 24
 offset_x = 0
 offset_y = 3
