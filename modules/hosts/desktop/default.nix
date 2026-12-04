@@ -20,6 +20,7 @@
       self.nixosModules.boot
       self.nixosModules.usersAlice
       self.nixosModules.systemPackages
+      self.nixosModules.foreignBinaries
       self.nixosModules.consoleSetup
       self.nixosModules.fontSetup
       self.nixosModules.flatpak
