@@ -124,7 +124,7 @@
             kotlin.enable = true;
           };
           luaConfigRC.skript = ''
-            vim.opt.runtimepath:append("~/bias/modules/programs/neovim/plugins/skript")
+            vim.opt.runtimepath:append("${./plugins/skript}")
           '';
 
           autocomplete.blink-cmp.enable = true;
