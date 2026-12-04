@@ -1,12 +1,11 @@
 { self, inputs, ... }: {
-  flake.homeModules.mpd-mpris = { pkgs, lib, ... }: {
+  flake.homeModules.mpd-mpris = { pkgs, lib, config, ... }: {
     services.mpd-mpris = {
       enable = true;
       settings = {
         network = "unix";
-        host = "/run/user/1000/mpd/socket";
+        host = "/run/user/${toString config.home.uid}/mpd/socket";
       };
-      # mpd.useLocal = true;
     };
   };
 }

@@ -7,7 +7,7 @@
         #![enable(unwrap_newtypes)]
         #![enable(unwrap_variant_newtypes)]
         (
-            address: "/run/user/1000/mpd/socket",
+            address: "/run/user/${toString config.home.uid}/mpd/socket",
             password: None,
             theme: "yunah",
             enable_config_hot_reload: true,
