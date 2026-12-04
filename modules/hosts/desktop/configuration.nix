@@ -46,7 +46,7 @@
     };
 
     security.polkit.enable = true;
-    security.wrappers.pkexec.enable = lib.mkForce true;
+    security.polkit.enablePkexecWrapper = true;
 
     # DO NOT CHANGE THIS VALUE MANUALLY
     system.stateVersion = "26.11"; # Did you read the comment?
