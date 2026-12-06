@@ -19,7 +19,7 @@
     "terminal": {
       "foreground": "#e8ecf4",
       "background": "#121316",
-      "selectionFg": "#121316",
+      "selectionFg": "#e8ecf4",
       "selectionBg": "#34383f",
       "cursorText": "#121316",
       "cursor": "#a8c0ee",
@@ -34,7 +34,7 @@
         "white": "#c9d2e4"
       },
       "bright": {
-        "black": "#34383f",
+        "black": "#7d879b",
         "red": "#ee7b8f",
         "green": "#9dd4b3",
         "yellow": "#e6cc88",
