@@ -3,11 +3,13 @@
     let
       # nixpkgs' library set for AppImages and Electron apps
       appimageArgs = pkgs.appimageTools.defaultFhsEnvArgs;
+      # the default set only ships GTK 3, but thin AppImages link GTK 4 directly
+      appimageLibs = p: [ p.icu p.gtk4 p.graphene ];
     in {
       programs.nix-ld = {
         enable = true;
         libraries = lib.mkAfter (
-          [ pkgs.icu ]
+          (appimageLibs pkgs)
           ++ (appimageArgs.targetPkgs pkgs)
           ++ (appimageArgs.multiPkgs pkgs)
         );
@@ -16,7 +18,7 @@
       programs.appimage = {
         enable = true;
         binfmt = true;
-        package = pkgs.appimage-run.override { extraPkgs = p: [ p.icu ]; };
+        package = pkgs.appimage-run.override { extraPkgs = appimageLibs; };
       };
 
       environment.systemPackages = with pkgs; [
