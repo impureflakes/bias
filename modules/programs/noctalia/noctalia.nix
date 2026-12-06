@@ -151,8 +151,8 @@ in
               ];
 
               monitor = {
-                dp1 = {
-                  match = "DP-1";
+                aorus = {
+                  match = "FO32U2";
                   thickness = builtins.floor (32 * bar4kScale);
                   scale = bar4kScale;
                   widget_spacing = builtins.floor (8 * bar4kScale);

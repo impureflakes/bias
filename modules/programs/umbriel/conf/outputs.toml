@@ -1,4 +1,4 @@
-[output.DP-1]
+[output."GIGA-BYTE TECHNOLOGY CO., LTD. AORUS FO32U2 24410B000177"]
 mode = "3840x2160@240"
 position = [5000, 2030]
 scale = 1.0
@@ -6,7 +6,7 @@ focus_at_startup = true
 workspaces = 5
 tearing = true
 
-[output.DP-2]
+[output."Microstep MSI MAG251RX 0x0000011A"]
 mode = "1920x1080@239"
 position = [5960, 950]
 scale = 1.0
