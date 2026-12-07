@@ -8,13 +8,43 @@
     }:
     let
       c = config.theme.palette;
+
+      # Noctalia's qt template pairs the primary focus color with
+      # on_primary_container for the selected text, which is the same blue as
+      # the hover background. Generate the scheme instead, so selected text
+      # uses on_primary.
+      qtColors = [
+        c.onSurface        # windowText
+        c.hover            # button
+        c.outline          # light
+        c.outline          # midlight
+        c.shadow           # dark
+        c.surface          # mid
+        c.onSurface        # text
+        c.onSurface        # brightText
+        c.onSurface        # buttonText
+        c.surface          # base
+        c.surfaceVariant   # window
+        c.shadow           # shadow
+        c.primary          # highlight
+        c.onPrimary        # highlightedText
+        c.primary          # link
+        c.primary          # linkVisited
+        c.surfaceVariant   # alternateBase
+        c.surface          # unused
+        c.surfaceVariant   # toolTipBase
+        c.onSurface        # toolTipText
+        c.onSurfaceVariant # placeholderText
+        c.primary          # accent
+      ];
+      qtScheme = builtins.concatStringsSep ", " qtColors;
     in
     {
       qt = {
         enable = true;
         qt6ctSettings = {
           Appearance = {
-            color_scheme_path = "$HOME/.config/qt6ct/colors/noctalia.conf";
+            color_scheme_path = "$HOME/.config/qt6ct/colors/bias.conf";
             custom_palette = true;
             standard_dialogs = "xdgdesktopportal";
             style = "Darkly";
@@ -49,6 +79,18 @@
       };
 
       home.packages = [ pkgs.darkly ];
+
+      xdg.configFile."qt6ct/colors/bias.conf".text = ''
+        [ColorScheme]
+        # Roles follow qpalette: windowText, button, light, midlight, dark,
+        # mid, text, brightText, buttonText, base, window, shadow, highlight,
+        # highlightedText, link, linkVisited, alternateBase, unused,
+        # toolTipBase, toolTipText, placeholderText, accent
+        active_colors=${qtScheme}
+        disabled_colors=${qtScheme}
+        inactive_colors=${qtScheme}
+      '';
+
       # Darkly reads only the opacity values; the colors still come from qt6ct
       xdg.configFile."darklyrc".source = ./darklyrc;
 
