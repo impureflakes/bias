@@ -6,3 +6,5 @@ DolphinSidebarOpacity=80
 ToolBarOpacity=100
 MenuBarOpacity=100
 MenuOpacity=85
+# The checkbox animation can leave checked boxes without a tick
+AnimationsEnabled=false

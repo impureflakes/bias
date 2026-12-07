@@ -11,8 +11,8 @@
 
       # Noctalia's qt template pairs the primary focus color with
       # on_primary_container for the selected text, which is the same blue as
-      # the hover background. Generate the scheme instead, so selected text
-      # uses on_primary.
+      # the hover background. Generate the scheme instead, using the secondary
+      # color for selections and on_secondary for the selected text.
       qtColors = [
         c.onSurface        # windowText
         c.hover            # button
@@ -26,8 +26,8 @@
         c.surface          # base
         c.surfaceVariant   # window
         c.shadow           # shadow
-        c.primary          # highlight
-        c.onPrimary        # highlightedText
+        c.secondary        # highlight
+        c.onSecondary      # highlightedText
         c.primary          # link
         c.primary          # linkVisited
         c.surfaceVariant   # alternateBase
