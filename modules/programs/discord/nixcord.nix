@@ -16,6 +16,7 @@
         discord.enable = false;
         discord.phoenix = {
           enable = true;
+          installPackage = false;
           sunbird = {
             enable = true;
             config.plugins = {
@@ -62,8 +63,6 @@
               send-timestamps.enable = true;
               server-list-indicators.enable = true;
               session-notifier.enable = true;
-              shader-background.enable = true;
-              show-me-your-name.enable = true;
               show-timeout-duration.enable = true;
               silent-message-toggle.enable = true;
               silent-typing.enable = true;
@@ -80,5 +79,16 @@
           };
         };
       };
+      home.packages = [
+        (pkgs.symlinkJoin {
+          name = "discord-phoenix-gst";
+          paths = [ config.programs.nixcord.finalPackage.phoenix ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/discord-phoenix \
+              --prefix LD_LIBRARY_PATH : ${lib.getLib pkgs.gst_all_1.gst-plugins-base}/lib
+          '';
+        })
+      ];
     };
 }
