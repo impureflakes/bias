@@ -195,11 +195,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797013807,
-        "narHash": "sha256-PnQJXSv/QhvLU9jeYZlH5e07ygPdc0O9Z3qqeHicDRQ=",
+        "lastModified": 1797017400,
+        "narHash": "sha256-mnE50uXEiwMqGkNGKGbvAbJ8JZ6Z7pVkK+mKWMQSgfM=",
         "owner": "4evy",
         "repo": "nixcord",
-        "rev": "c31aba5b84ed189084dbf4ed1a5ced18d93db139",
+        "rev": "a9580c893ee4345f0af136c6192e17abfa47bae7",
         "type": "github"
       },
       "original": {
@@ -466,11 +466,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797014022,
-        "narHash": "sha256-Xm527856rFVIE0KTfZAu77cg4zYu8WGLJhSNde9cwMU=",
+        "lastModified": 1797014828,
+        "narHash": "sha256-NUqj85pHqTkBUECeYsdb7x/yWsnXBiPFHz1FyUX7FVQ=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "e4f9d1f51d197940047e6bdbc1aaa3289c98d657",
+        "rev": "91591de9da42301c716b509e10625a45df1fc1c3",
         "type": "github"
       },
       "original": {
