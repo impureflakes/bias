@@ -7,8 +7,8 @@
       ...
     }:
     {
-      nixpkgs.config.allowUnfreePackages = [
-        "discord-phoenix"
+      imports = [
+        inputs.nixcord.homeModules.nixcord
       ];
 
       programs.nixcord = {
