@@ -66,8 +66,8 @@ default_floating = true
 default_floating_size_px = { width = 1600, height = 900 }
 
 [[window_rule]]
-match.app_id = '^equibop$'
-default_scratchpad = "equibop"
+match.app_id = '^discord-phoenix$'
+default_scratchpad = "discord-phoenix"
 default_floating_size = { width = 0.945, height = 0.945 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
