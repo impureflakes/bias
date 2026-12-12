@@ -28,6 +28,7 @@
           appearance = {
             scheme = "Synced";
             theme_mode = "dark";
+            corner_radius_scale = 0.0;
             font_family = config.theme.font.uiFont;
 
             palette = {

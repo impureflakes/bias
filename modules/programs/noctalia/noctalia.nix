@@ -74,19 +74,19 @@ in
               thickness = 32;
               layer = "top";
               reserve_space = true;
-              background_opacity = 0.0;
+              background_opacity = 1.0;
               shadow = false;
 
-              margin_edge = 6;
-              margin_ends = 6;
-              radius = 16;
-              radius_top_left = 16;
-              radius_top_right = 16;
-              radius_bottom_left = 16;
-              radius_bottom_right = 16;
+              margin_edge = 0;
+              margin_ends = 0;
+              radius = 0;
+              radius_top_left = 0;
+              radius_top_right = 0;
+              radius_bottom_left = 0;
+              radius_bottom_right = 0;
               concave_edge_corners = false;
               border_width = 0;
-              padding = 0;
+              padding = 10;
               widget_spacing = 8;
               scale = 1.0;
               font_scale = 1.35;
@@ -101,53 +101,24 @@ in
               compositor_blur = false;
               color = "on_surface";
 
-              start = [ "group:left" ];
+              start = [
+                "meow-ws"
+                "meow-window"
+                "bongocat"
+              ];
               center = [
-                "group:center"
+                "meow-clock"
+                "weather"
                 "meow-media"
               ];
-              end = [ "group:status" ];
-
-              capsule_group = [
-                {
-                  id = "left";
-                  members = [
-                    "meow-ws"
-                    "meow-window"
-                    "bongocat"
-                  ];
-                  fill = "surface_container";
-                  opacity = 0.85;
-                  padding = 10;
-                  foreground = "on_surface";
-                }
-                {
-                  id = "center";
-                  members = [
-                    "meow-clock"
-                    "weather"
-                  ];
-                  fill = "surface_container";
-                  opacity = 0.85;
-                  padding = 10;
-                  foreground = "on_surface";
-                }
-                {
-                  id = "status";
-                  members = [
-                    "tray"
-                    "keyboard_layout"
-                    "mic"
-                    "volume"
-                    "bluetooth"
-                    "notifications"
-                    "session"
-                  ];
-                  fill = "surface_container";
-                  opacity = 0.85;
-                  padding = 10;
-                  foreground = "on_surface";
-                }
+              end = [
+                "tray"
+                "keyboard_layout"
+                "mic"
+                "volume"
+                "bluetooth"
+                "notifications"
+                "session"
               ];
 
               monitor = {
@@ -156,9 +127,9 @@ in
                   thickness = builtins.floor (32 * bar4kScale);
                   scale = bar4kScale;
                   widget_spacing = builtins.floor (8 * bar4kScale);
-                  radius = builtins.floor (16 * bar4kScale);
-                  margin_edge = builtins.floor (6 * bar4kScale);
-                  margin_ends = builtins.floor (6 * bar4kScale);
+                  radius = 0;
+                  margin_edge = 0;
+                  margin_ends = 0;
                 };
               };
             };
@@ -191,7 +162,7 @@ in
             launch_apps_as_systemd_services = true;
             clipboard_auto_paste = "off";
             clipboard_history_max_entries = 100;
-            corner_radius_scale = 0.55;
+            corner_radius_scale = 0.0;
             date_format = "{:%A}, {:/%d/%m/%Y}";
             font_family = config.theme.font.uiFont;
             greeter_sync.auto_sync = true;
@@ -222,16 +193,12 @@ in
           widget = {
             meow-ws = {
               type = "workspaces";
-              style = "regular";
+              style = "minimal";
               show_labels = true;
               label_source = "id";
               focused_color = "primary";
-              occupied_color = "surface_container";
-              empty_color = "surface_container";
-              capsule_radius = 13;
-              pill_scale = 1.0;
-              active_pill_size = 2.2;
-              inactive_pill_size = 1.0;
+              occupied_color = "on_surface_variant";
+              empty_color = "on_surface_variant";
               font_scale = 1.18;
             };
             meow-window = {
@@ -283,7 +250,7 @@ in
             };
             meow-media = {
               type = "media";
-              capsule = true;
+              capsule = false;
               artist_first = true;
               art_size = 18;
               hide_album_art = false;

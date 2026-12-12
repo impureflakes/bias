@@ -1,3 +1,7 @@
+[Common]
+# Darkly clamps its corner radius to 1..16; 1 is the square end.
+CornerRadius=1
+
 [Style]
 # Kitty-style glass: backgrounds see-through (percent), text and icons stay solid
 TransparentDolphinView=false

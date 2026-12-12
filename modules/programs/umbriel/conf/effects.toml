@@ -1,5 +1,5 @@
 [effects]
-border = "prism"
+# The prism glow is off; the window border itself is the focus signal.
 cursor = "cursor_trail"
 in_capture = true
 

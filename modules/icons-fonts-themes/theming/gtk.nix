@@ -49,6 +49,14 @@
             -e 's/#8f3f71/#6f5a9a/g' -e 's/#000000/${c.shadow}/g' \
             -e 's/#0f0f0f/${c.shadow}/g'
       '';
+
+      # Noctalia owns the colour import; keeping it here stops its apply script
+      # from replacing the Home Manager file when it runs.
+      squareCss = ''
+        @import url("noctalia.css");
+
+        * { border-radius: 0; }
+      '';
     in
     {
       gtk = {
@@ -97,6 +105,8 @@
         gtk4.extraConfig = {
           gtk-application-prefer-dark-theme = 1;
         };
+        gtk3.extraCss = squareCss;
+        gtk4.extraCss = squareCss;
       };
     };
 }
