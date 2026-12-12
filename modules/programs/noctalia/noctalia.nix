@@ -10,6 +10,21 @@ in
       config,
       ...
     }:
+    let
+      # Scripted bar widget: shows the 1-minute load average.
+      loadScript = pkgs.writeText "noctalia-load.lua" ''
+        local label = barWidget.getConfig("label", "")
+
+        function update()
+          local code, out = noctalia.runSync("cat /proc/loadavg")
+          local load = code == 0 and out and out:match("^(%S+)")
+          barWidget.setText(label .. (load or "n/a"))
+        end
+
+        barWidget.setUpdateInterval(3000)
+        update()
+      '';
+    in
     {
       imports = [ inputs.noctalia.homeModules.default ];
       programs.noctalia = {
@@ -22,10 +37,6 @@ in
           meow = builtins.fromJSON (builtins.readFile ./meow.json);
         };
         settings = {
-
-          plugins = {
-            enabled = [ "noctalia/bongocat" ];
-          };
 
           shell.launcher = {
             compact = true;
@@ -86,8 +97,8 @@ in
               radius_bottom_right = 0;
               concave_edge_corners = false;
               border_width = 0;
-              padding = 10;
-              widget_spacing = 8;
+              padding = 6;
+              widget_spacing = 6;
               scale = 1.0;
               font_scale = 1.35;
               font_weight = 400;
@@ -101,24 +112,23 @@ in
               compositor_blur = false;
               color = "on_surface";
 
-              start = [
-                "meow-ws"
-                "meow-window"
-                "bongocat"
-              ];
-              center = [
-                "meow-clock"
-                "weather"
-                "meow-media"
-              ];
+              start = [ "meow-ws" ];
+              center = [ ];
               end = [
-                "tray"
-                "keyboard_layout"
-                "mic"
+                "meow-media"
+                "stats-temp"
+                "stats-mem"
+                "stats-cpu"
+                "stats-load"
+                "stats-disk"
                 "volume"
-                "bluetooth"
-                "notifications"
-                "session"
+                "weather"
+                "meow-clock"
+                "tray"
+                # "mic"
+                # "bluetooth"
+                # "notifications"
+                # "session"
               ];
 
               monitor = {
@@ -126,7 +136,7 @@ in
                   match = "FO32U2";
                   thickness = builtins.floor (32 * bar4kScale);
                   scale = bar4kScale;
-                  widget_spacing = builtins.floor (8 * bar4kScale);
+                  widget_spacing = builtins.floor (6 * bar4kScale);
                   radius = 0;
                   margin_edge = 0;
                   margin_ends = 0;
@@ -193,72 +203,127 @@ in
           widget = {
             meow-ws = {
               type = "workspaces";
-              style = "minimal";
+              style = "regular";
               show_labels = true;
               label_source = "id";
-              focused_color = "primary";
-              occupied_color = "on_surface_variant";
-              empty_color = "on_surface_variant";
-              font_scale = 1.18;
+              scale = 1.8;
+              font_scale = 0.8;
+              pill_scale = 1.0;
+              active_pill_size = 1.0;
+              inactive_pill_size = 1.0;
+              capsule_radius = 0;
+              focused_color = "primary_container";
+              occupied_color = "surface_container";
+              empty_color = "surface_container";
+              hide_when_empty = true;
             };
-            meow-window = {
-              type = "active_window";
-              display = "text_only";
-              max_length = 600;
-              title_scroll = "none";
+            meow-media = {
+              type = "media";
+              custom_label = "| ";
+              icon_color = "on_surface_variant";
               color = "on_surface_variant";
+              capsule = false;
+              artist_first = false;
+              hide_album_art = true;
+              hide_artist = true;
+              show_progress = false;
+              min_length = 0;
+              max_length = 200;
+              title_scroll = "none";
+              hide_when_no_media = true;
             };
-            meow-clock = {
-              type = "clock";
-              format = "{:%a %d/%m} · {:%H:%M}";
-              tooltip_format = "{:%A, %d %B %Y}";
+            stats-cpu = {
+              type = "sysmon";
+              stat = "cpu_usage";
+              custom_label = "| Claude Usage Limit:";
+              icon_color = "on_surface_variant";
               color = "on_surface";
+              show_glyph = false;
+              visualization = "none";
+              label_min_width = 38;
             };
-            weather = {
-              type = "weather";
-              show_condition = false;
-              show_temperature = true;
+            stats-temp = {
+              type = "sysmon";
+              stat = "cpu_temp";
+              custom_label = "| Microwave:";
+              icon_color = "on_surface_variant";
+              color = "on_surface";
+              show_glyph = false;
+              visualization = "none";
+              label_min_width = 48;
+            };
+            stats-mem = {
+              type = "sysmon";
+              stat = "ram_used";
+              custom_label = "| Sam Altman:";
+              icon_color = "on_surface_variant";
+              color = "on_surface";
+              show_glyph = false;
+              visualization = "none";
+              label_min_width = 76;
+            };
+            stats-disk = {
+              type = "sysmon";
+              stat = "disk_used";
+              path = "/";
+              custom_label = "| Hentai:";
+              icon_color = "on_surface_variant";
+              color = "on_surface";
+              show_glyph = false;
+              visualization = "none";
+              label_min_width = 38;
+            };
+            stats-load = {
+              type = "scripted";
+              script = "${loadScript}";
+              label = "| Load: ";
               color = "on_surface";
             };
             volume = {
-              show_glyph = true;
-              show_label = false;
+              custom_label = "| Vol:";
+              icon_color = "on_surface_variant";
               color = "on_surface";
+              show_glyph = false;
+              show_label = true;
+            };
+            weather = {
+              type = "weather";
+              custom_label = "| Weather:";
+              icon_color = "on_surface_variant";
+              color = "on_surface";
+              show_glyph = false;
+              show_condition = false;
+              show_temperature = true;
+            };
+            meow-clock = {
+              type = "clock";
+              custom_label = "|";
+              icon_color = "on_surface_variant";
+              color = "on_surface";
+              format = "{:%Y-%m-%d %H:%M:%S}";
+              tooltip_format = "{:%A, %d %B %Y}";
+            };
+            tray = {
+              drawer = true;
+              color = "on_surface_variant";
             };
             mic = {
               type = "volume";
               device = "input";
               show_glyph = true;
               show_label = false;
-              color = "on_surface";
-            };
-            keyboard_layout = {
-              show_glyph = true;
-              show_label = false;
-              color = "on_surface";
+              hide_when_inactive = true;
+              color = "on_surface_variant";
             };
             bluetooth = {
               show_label = false;
+              hide_when_adapter_off = true;
+              color = "on_surface_variant";
+            };
+            notifications = {
               color = "on_surface";
             };
-            tray = {
-              drawer = true;
-            };
-            bongocat = {
-              type = "noctalia/bongocat:cat";
-              audio_spectrum = true;
-            };
-            meow-media = {
-              type = "media";
-              capsule = false;
-              artist_first = true;
-              art_size = 18;
-              hide_album_art = false;
-              hide_artist = true;
-              show_progress = true;
-              max_length = 260;
-              title_scroll = "on_hover";
-              hide_when_no_media = true;
+            session = {
               color = "on_surface";
             };
           };
