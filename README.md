@@ -8,7 +8,7 @@ My take on NixOS with a [Dendritic structure](https://github.com/mightyiam/dendr
 | Compositor | [Umbriel](https://github.com/noctalia-dev/umbriel) |
 | Login | [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) |
 | Shell | [zsh](https://www.zsh.org/) |
-| Terminal | [kitty](https://github.com/kovidgoyal/kitty) |
+| Terminal | [foot](https://codeberg.org/dnkl/foot) |
 | Editor | [neovim](https://neovim.io/) through [nvf](https://github.com/NotAShelf/nvf) |
 | Files | [Luciole](https://github.com/noctalia-dev/luciole) (GUI) + [Yazi](https://yazi-rs.github.io/) (TUI) |
 | Bar & launcher | [Noctalia v5](https://github.com/noctalia-dev/noctalia) |

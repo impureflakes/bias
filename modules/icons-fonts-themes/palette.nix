@@ -21,15 +21,17 @@ let
     shadow = dark.mShadow;
     hover = dark.mHover;
     onHover = dark.mOnHover;
+    terminal = dark.terminal;
   };
 
   mkOptions = lib:
     lib.mapAttrs
       (_: default:
-        lib.mkOption {
-          type = lib.types.str;
-          inherit default;
-        })
+        lib.mkOption
+          {
+            inherit default;
+            type = if builtins.isAttrs default then lib.types.attrs else lib.types.str;
+          })
       values;
 in {
   flake.homeModules.palette = { lib, ... }: {

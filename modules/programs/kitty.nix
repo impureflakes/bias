@@ -8,7 +8,7 @@
     }:
     {
       programs.kitty = {
-        enable = true;
+        enable = false;
         settings = {
           font_family = config.theme.font.monoFont;
           font_size = 16;

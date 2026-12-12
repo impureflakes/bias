@@ -79,7 +79,7 @@ default_floating_size = { width = 0.945, height = 0.945 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
 [[window_rule]]
-match.app_id = '^kitty$'
+match.app_id = '^foot$'
 match.title = '.*rmpc.*'
 default_scratchpad = "rmpc"
 default_floating_size = { width = 0.9, height = 0.9 }

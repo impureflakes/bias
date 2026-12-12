@@ -15,7 +15,7 @@
           enable = false;
           package = pkgs.rofi;
           settings = {
-            terminal = "${pkgs.kitty}/bin/kitty";
+            terminal = "${pkgs.foot}/bin/foot";
             font = "${config.theme.font.uiFont} 19";
             modi = "drun,run,window";
             show-icons = true;

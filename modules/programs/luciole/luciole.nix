@@ -57,7 +57,7 @@
           browser = {
             density = "comfortable";
             grid_icon_size = 64;
-            terminal_command = "kitty -1";
+            terminal_command = "foot";
           };
         };
       };

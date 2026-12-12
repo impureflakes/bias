@@ -38,12 +38,12 @@
 "Mod+WheelDown" = "workspace-next"
 "Mod+WheelUp" = "workspace-previous"
 
-"Mod+T" = "spawn kitty -1"
+"Mod+T" = "spawn foot"
 "Mod+E" = "spawn luciole"
 "Mod+W" = "spawn firefox"
-"Mod+C" = "spawn kitty -1 nvim"
+"Mod+C" = "spawn foot nvim"
 "Ctrl+Mod+V" = "spawn pavucontrol-qt"
-"Ctrl+Shift+Escape" = "spawn kitty -1 btop"
+"Ctrl+Shift+Escape" = "spawn foot btop"
 
 "Mod+D" = "scratchpad-toggle discord-phoenix"
 "Mod+M" = "scratchpad-toggle spotify"
