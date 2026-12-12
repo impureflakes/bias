@@ -62,7 +62,7 @@
           package = gruvboxPlusNoctalia;
         };
         font = {
-          name = config.theme.font.uiFontMedium;
+          name = config.theme.font.uiFont;
           size = 16;
         };
         cursorTheme = {

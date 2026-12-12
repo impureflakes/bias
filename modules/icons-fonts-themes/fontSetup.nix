@@ -4,31 +4,38 @@
     let
       # Berkeley Mono and San Francisco Text cannot be redistributed, so the
       # source zips stay outside the store and are checked by hash.
-      mkLocalFont = { pname, version, archive, sha256 }: pkgs.stdenvNoCC.mkDerivation {
-        inherit pname version;
+      mkLocalFont =
+        {
+          pname,
+          version,
+          archive,
+          sha256,
+        }:
+        pkgs.stdenvNoCC.mkDerivation {
+          inherit pname version;
 
-        src = pkgs.requireFile {
-          name = archive;
-          inherit sha256;
-          message = ''
-            Put ${archive} in the current directory, then run:
-              mv ~/fonts/${archive} $PWD/${archive}
-              nix-prefetch-url --type sha256 file://$PWD/${archive}
+          src = pkgs.requireFile {
+            name = archive;
+            inherit sha256;
+            message = ''
+              Put ${archive} in the current directory, then run:
+                mv ~/fonts/${archive} $PWD/${archive}
+                nix-prefetch-url --type sha256 file://$PWD/${archive}
+            '';
+          };
+
+          nativeBuildInputs = [ pkgs.unzip ];
+          unpackPhase = "unzip $src";
+          installPhase = ''
+            mkdir -p $out/share/fonts/opentype
+            install -D -m444 -t $out/share/fonts/opentype *.otf
           '';
-        };
 
-        nativeBuildInputs = [ pkgs.unzip ];
-        unpackPhase = "unzip $src";
-        installPhase = ''
-          mkdir -p $out/share/fonts/opentype
-          install -D -m444 -t $out/share/fonts/opentype *.otf
-        '';
-
-        meta = {
-          license = lib.licenses.unfree;
-          platforms = lib.platforms.all;
+          meta = {
+            license = lib.licenses.unfree;
+            platforms = lib.platforms.all;
+          };
         };
-      };
 
       berkeleyMono = mkLocalFont {
         pname = "berkeley-mono";
@@ -42,24 +49,6 @@
         archive = "san-francisco-text-otf.zip";
         sha256 = "0mz2y4h0ayc9b6cvnxgff0aiwqg44b6q078cg0rk237nl089qlnl";
       };
-      zenMaruGothicAll = pkgs.google-fonts.override {
-        fonts = [ "Zen Maru Gothic" ];
-      };
-      # Install only Medium and Bold so apps that ask for Regular resolve to
-      # Medium. Leaving Regular installed makes the default text too thin.
-      # Patch in the Czech carons so they use Zen's own mark instead of
-      # falling back to DejaVu.
-      zenMaruGothic = pkgs.runCommand "zen-maru-gothic-medium-bold" {
-        nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.fonttools ])) ];
-      } ''
-        mkdir -p $out/share/fonts/truetype
-        python3 ${./patch-zen-czech.py} \
-          ${zenMaruGothicAll}/share/fonts/truetype/ZenMaruGothic-Medium.ttf \
-          $out/share/fonts/truetype/ZenMaruGothic-Medium.ttf
-        python3 ${./patch-zen-czech.py} \
-          ${zenMaruGothicAll}/share/fonts/truetype/ZenMaruGothic-Bold.ttf \
-          $out/share/fonts/truetype/ZenMaruGothic-Bold.ttf
-      '';
     in
     {
       nixpkgs.config.allowUnfreePredicate =
@@ -82,10 +71,11 @@
         (google-fonts.override {
           fonts = [ "M PLUS Rounded 1c" ];
         })
-        zenMaruGothic
+        unifont
         berkeleyMono
         sanFranciscoText
         roboto
+        efont-unicode
       ];
     };
 }

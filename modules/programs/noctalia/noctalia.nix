@@ -90,7 +90,7 @@ in
               widget_spacing = 8;
               scale = 1.0;
               font_scale = 1.35;
-              font_weight = 700;
+              font_weight = 400;
               font_family = config.theme.font.uiFont;
               hover_highlight = false;
               capsule = false;
@@ -193,7 +193,7 @@ in
             clipboard_history_max_entries = 100;
             corner_radius_scale = 0.55;
             date_format = "{:%A}, {:/%d/%m/%Y}";
-            font_family = config.theme.font.uiFontMedium;
+            font_family = config.theme.font.uiFont;
             greeter_sync.auto_sync = true;
             lang = "en";
             polkit_agent = true;

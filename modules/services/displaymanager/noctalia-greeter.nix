@@ -28,7 +28,7 @@
           appearance = {
             scheme = "Synced";
             theme_mode = "dark";
-            font_family = config.theme.font.uiFontMedium;
+            font_family = config.theme.font.uiFont;
 
             palette = {
               primary = config.theme.palette.primary;
