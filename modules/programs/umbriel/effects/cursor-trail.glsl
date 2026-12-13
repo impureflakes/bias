@@ -1,6 +1,6 @@
-const float kLife = 0.3;
-const float kHalfWidth = 10.0;
-const float kSteps = 6.0;
+const float kLife = 0.2;
+const float kHalfWidth = 7.5;
+const float kSteps = 4.0;
 
 vec3 flagBand(float v) {
   vec3 colour = vec3(0.357, 0.808, 0.980);
@@ -32,11 +32,11 @@ void trailSegment(
   float bulge = (4.0 / 27.0) * (length(m0 - chord) + length(m1 - chord));
   vec2 offset = here - a;
   float t = clamp(dot(offset, chord) / max(dot(chord, chord), 0.001), 0.0, 1.0);
-  if (length(offset - chord * t) > bulge + 3.0 * kHalfWidth + 8.0) {
+  if (length(offset - chord * t) > bulge + kHalfWidth + 4.0) {
     return;
   }
   vec2 previous = a;
-  for (int j = 1; j <= 6; ++j) {
+  for (int j = 1; j <= 4; ++j) {
     float s = float(j) / kSteps;
     float s2 = s * s;
     float s3 = s2 * s;
@@ -47,7 +47,7 @@ void trailSegment(
     float u = clamp(dot(rel, piece) / max(dot(piece, piece), 0.001), 0.0, 1.0);
     vec2 closest = previous + piece * u;
     float d = length(here - closest);
-    if (d > kHalfWidth + 2.0) {
+    if (d > kHalfWidth + 1.5) {
       previous = point;
       continue;
     }
@@ -55,13 +55,15 @@ void trailSegment(
     vec2 normal = pieceLength > 0.001 ? vec2(-piece.y, piece.x) / pieceLength : vec2(0.0, 1.0);
     float side = dot(here - closest, normal);
     float life = clamp(1.0 - mix(p1.z, p2.z, (float(j) - 1.0 + u) / kSteps) / kLife, 0.0, 1.0);
-    float edge = 1.0 - smoothstep(kHalfWidth - 3.0, kHalfWidth + 2.0, d);
-    float weight = edge * pow(life, 1.5);
+    // Taper toward the tail so the ribbon thins out as it fades.
+    float width = kHalfWidth * (0.5 + 0.5 * life);
+    float edge = 1.0 - smoothstep(width - 3.0, width + 1.5, d);
+    float weight = edge * pow(life, 1.2);
     if (weight <= 0.0) {
       previous = point;
       continue;
     }
-    float band = clamp((side + kHalfWidth) / (2.0 * kHalfWidth), 0.0, 0.999);
+    float band = clamp((side + width) / (2.0 * width), 0.0, 0.999);
     colourSum += flagBand(band) * weight;
     weightSum += weight;
     coverage = max(coverage, weight);
@@ -101,5 +103,5 @@ vec4 cursor(vec2 uv) {
   if (weightSum <= 0.0) {
     return background;
   }
-  return mix(background, vec4(colourSum / weightSum, 1.0), coverage * 0.65);
+  return mix(background, vec4(colourSum / weightSum, 1.0), coverage * 0.7);
 }
