@@ -26,12 +26,12 @@
 
             # Defaults for pages that do not set a font. The browser chrome
             # takes the font from the GTK settings.
-            "browser.display.use_document_fonts" = 1;
-            "font.name.monospace.x-western" = config.theme.font.monoFont;
-            "font.name.sans-serif.x-western" = config.theme.font.uiFont;
-            "font.name.serif.x-western" = config.theme.font.uiFont;
-            "font.size.variable.x-western" = 26;
-            "font.size.monospace.x-western" = 26;
+            # "browser.display.use_document_fonts" = 1;
+            # "font.name.monospace.x-western" = config.theme.font.monoFont;
+            # "font.name.sans-serif.x-western" = config.theme.font.uiFont;
+            # "font.name.serif.x-western" = config.theme.font.uiFont;
+            # "font.size.variable.x-western" = 26;
+            # "font.size.monospace.x-western" = 26;
 
             # "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
           };
