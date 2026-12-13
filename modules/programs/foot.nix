@@ -15,9 +15,9 @@
         enable = true;
         settings = {
           main = {
-            font = "${config.theme.font.monoFont}:size=16";
-            # Unifont is drawn on a 16px grid, so take the size as pixels and
-            # skip DPI scaling to keep the glyphs pixel exact.
+            # Cozette draws on a 6x13px cell, so 26px is exactly 2x its
+            # grid and stays pixel exact.
+            font = "${config.theme.font.monoFont}:pixelsize=26";
             dpi-aware = "no";
             pad = "5x5";
           };

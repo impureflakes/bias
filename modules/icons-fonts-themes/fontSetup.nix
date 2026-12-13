@@ -62,7 +62,7 @@
         plemoljp-nf
         nerd-fonts.annotationmono
         nerd-fonts.jetbrains-mono
-        efont-unicode
+        cozette
         maple-mono.NF-CN-unhinted
         noto-fonts
         noto-fonts-cjk-sans
@@ -71,11 +71,10 @@
         (google-fonts.override {
           fonts = [ "M PLUS Rounded 1c" ];
         })
-        unifont
+        # unifont # NixOS still installs it as a default fallback
         berkeleyMono
         sanFranciscoText
         roboto
-        efont-unicode
       ];
     };
 }

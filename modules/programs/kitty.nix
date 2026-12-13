@@ -11,7 +11,7 @@
         enable = false;
         settings = {
           font_family = config.theme.font.monoFont;
-          font_size = 16;
+          font_size = 19.5;
           cursor_shape = "block";
           scrollback_lines = 1600;
           url_style = "curly";

@@ -16,7 +16,7 @@
           AutoFingerprintOnLoad=true
           Background="./themebackground.jpeg"
           Font="${config.theme.font.uiFont}"
-          FontSize="20"
+          FontSize="26"
           FormPosition="center"
           Blur="0.03"
           FormBackgroundColor="${palette.surface}"

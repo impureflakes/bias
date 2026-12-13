@@ -6,11 +6,11 @@
         font = {
           monoFont = lib.mkOption {
             type = lib.types.str;
-            default = "Unifont";
+            default = "CozetteVector";
           };
           uiFont = lib.mkOption {
             type = lib.types.str;
-            default = "Unifont";
+            default = "CozetteVector";
           };
         };
       };
@@ -22,11 +22,11 @@
         font = {
           monoFont = lib.mkOption {
             type = lib.types.str;
-            default = "Unifont";
+            default = "CozetteVector";
           };
           uiFont = lib.mkOption {
             type = lib.types.str;
-            default = "Unifont";
+            default = "CozetteVector";
           };
         };
       };
