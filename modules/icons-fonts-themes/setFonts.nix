@@ -4,7 +4,7 @@
       font = {
         monoFont = lib.mkOption {
           type = lib.types.str;
-          default = "Iosevka Nerd Font Mono";
+          default = "Iosevka Nerd Font";
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
@@ -24,7 +24,7 @@
       font = {
         monoFont = lib.mkOption {
           type = lib.types.str;
-          default = "Iosevka Nerd Font Mono";
+          default = "Iosevka Nerd Font";
         };
         uiFont = lib.mkOption {
           type = lib.types.str;
