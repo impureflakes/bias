@@ -16,7 +16,7 @@
           package = pkgs.rofi;
           settings = {
             terminal = "${pkgs.foot}/bin/foot";
-            font = "${config.theme.font.uiFont} 19.5";
+            font = "${config.theme.font.uiFont} 16.5";
             modi = "drun,run,window";
             show-icons = true;
             icon-theme = "Gruvbox-Plus-Noctalia";
@@ -51,7 +51,7 @@
               background-color = mkLiteral "transparent";
               text-color = mkLiteral "@fg0";
 
-              font = "${config.theme.font.uiFont} 19.5";
+              font = "${config.theme.font.uiFont} 16.5";
             };
 
             "window" = {
@@ -87,7 +87,7 @@
 
             "prompt" = {
               text-color = mkLiteral "@pink";
-              font = "${config.theme.font.uiFont} Bold 29.25";
+              font = "${config.theme.font.uiFont} Bold 24.75";
             };
 
             "entry" = {

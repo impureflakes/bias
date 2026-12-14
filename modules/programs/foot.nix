@@ -15,9 +15,9 @@
         enable = true;
         settings = {
           main = {
-            # Cozette draws on a 6x13px cell, so 26px is exactly 2x its
-            # grid and stays pixel exact.
-            font = "${config.theme.font.monoFont}:pixelsize=26";
+            # Size in raw pixels: DPI scaling is off, so 24px is a 12x31 cell
+            # on every output.
+            font = "${config.theme.font.monoFont}:pixelsize=24";
             dpi-aware = "no";
             pad = "5x5";
           };

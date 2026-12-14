@@ -71,8 +71,8 @@
         };
         font = {
           name = config.theme.font.uiFont;
-          # 19.5pt is 26px at 96dpi, the 2x grid of Cozette's 6x13 cell.
-          size = 19.5;
+          # 16.5pt is 22px at 96dpi, matching the terminal size.
+          size = 16.5;
         };
         cursorTheme = {
           name = "Trans-Flag";
